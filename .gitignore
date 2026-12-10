@@ -1,0 +1,34 @@
+# Dependencies & Virtual Environments
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Next.js & Vercel
+.next/
+out/
+.vercel/
+*.tsbuildinfo
+npm-debug.log*
+
+# Databases & Local Runtime State
+*.db
+*.sqlite
+*.sqlite3
+
+# Secrets & Environment Variables (keep .env.example)
+.env
+.env.local
+.env.*.local
+
+# Terraform & Build Artifacts
+.terraform/
+*.tfstate
+*.tfstate.*
+dist/
+build/
+.DS_Store
+Thumbs.db

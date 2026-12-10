@@ -1,0 +1,451 @@
+id,account_id,date,service,resource_id,region,actual_cost,currency,cost_type,is_synthetic
+cost-2026-08-07-Amazon_EC2,acc-1,2026-08-07,Amazon EC2,i-08a9f4c32e5b7a110,,529.06,USD,,True
+cost-2026-08-07-Amazon_RDS,acc-1,2026-08-07,Amazon RDS,db-staging-aurora-writer,,276.55,USD,,True
+cost-2026-08-07-Amazon_S3,acc-1,2026-08-07,Amazon S3,s3-raw-event-telemetry-logs,,168.34,USD,,True
+cost-2026-08-07-AWS_Data_Transfer,acc-1,2026-08-07,AWS Data Transfer,,,132.26,USD,,True
+cost-2026-08-07-Amazon_EBS,acc-1,2026-08-07,Amazon EBS,vol-0f4b38cd991a021,,96.19,USD,,True
+cost-2026-08-08-Amazon_EC2,acc-1,2026-08-08,Amazon EC2,i-08a9f4c32e5b7a110,,375.5,USD,,True
+cost-2026-08-08-Amazon_RDS,acc-1,2026-08-08,Amazon RDS,db-staging-aurora-writer,,196.28,USD,,True
+cost-2026-08-08-Amazon_S3,acc-1,2026-08-08,Amazon S3,s3-raw-event-telemetry-logs,,119.48,USD,,True
+cost-2026-08-08-AWS_Data_Transfer,acc-1,2026-08-08,AWS Data Transfer,,,93.87,USD,,True
+cost-2026-08-08-Amazon_EBS,acc-1,2026-08-08,Amazon EBS,vol-0f4b38cd991a021,,68.27,USD,,True
+cost-2026-08-09-Amazon_EC2,acc-1,2026-08-09,Amazon EC2,i-08a9f4c32e5b7a110,,376.24,USD,,True
+cost-2026-08-09-Amazon_RDS,acc-1,2026-08-09,Amazon RDS,db-staging-aurora-writer,,196.67,USD,,True
+cost-2026-08-09-Amazon_S3,acc-1,2026-08-09,Amazon S3,s3-raw-event-telemetry-logs,,119.71,USD,,True
+cost-2026-08-09-AWS_Data_Transfer,acc-1,2026-08-09,AWS Data Transfer,,,94.06,USD,,True
+cost-2026-08-09-Amazon_EBS,acc-1,2026-08-09,Amazon EBS,vol-0f4b38cd991a021,,68.41,USD,,True
+cost-2026-08-10-Amazon_EC2,acc-1,2026-08-10,Amazon EC2,i-08a9f4c32e5b7a110,,532.22,USD,,True
+cost-2026-08-10-Amazon_RDS,acc-1,2026-08-10,Amazon RDS,db-staging-aurora-writer,,278.21,USD,,True
+cost-2026-08-10-Amazon_S3,acc-1,2026-08-10,Amazon S3,s3-raw-event-telemetry-logs,,169.34,USD,,True
+cost-2026-08-10-AWS_Data_Transfer,acc-1,2026-08-10,AWS Data Transfer,,,133.06,USD,,True
+cost-2026-08-10-Amazon_EBS,acc-1,2026-08-10,Amazon EBS,vol-0f4b38cd991a021,,96.77,USD,,True
+cost-2026-08-11-Amazon_EC2,acc-1,2026-08-11,Amazon EC2,i-08a9f4c32e5b7a110,,533.28,USD,,True
+cost-2026-08-11-Amazon_RDS,acc-1,2026-08-11,Amazon RDS,db-staging-aurora-writer,,278.76,USD,,True
+cost-2026-08-11-Amazon_S3,acc-1,2026-08-11,Amazon S3,s3-raw-event-telemetry-logs,,169.68,USD,,True
+cost-2026-08-11-AWS_Data_Transfer,acc-1,2026-08-11,AWS Data Transfer,,,133.32,USD,,True
+cost-2026-08-11-Amazon_EBS,acc-1,2026-08-11,Amazon EBS,vol-0f4b38cd991a021,,96.96,USD,,True
+cost-2026-08-12-Amazon_EC2,acc-1,2026-08-12,Amazon EC2,i-08a9f4c32e5b7a110,,534.34,USD,,True
+cost-2026-08-12-Amazon_RDS,acc-1,2026-08-12,Amazon RDS,db-staging-aurora-writer,,279.31,USD,,True
+cost-2026-08-12-Amazon_S3,acc-1,2026-08-12,Amazon S3,s3-raw-event-telemetry-logs,,170.02,USD,,True
+cost-2026-08-12-AWS_Data_Transfer,acc-1,2026-08-12,AWS Data Transfer,,,133.58,USD,,True
+cost-2026-08-12-Amazon_EBS,acc-1,2026-08-12,Amazon EBS,vol-0f4b38cd991a021,,97.15,USD,,True
+cost-2026-08-13-Amazon_EC2,acc-1,2026-08-13,Amazon EC2,i-08a9f4c32e5b7a110,,535.39,USD,,True
+cost-2026-08-13-Amazon_RDS,acc-1,2026-08-13,Amazon RDS,db-staging-aurora-writer,,279.86,USD,,True
+cost-2026-08-13-Amazon_S3,acc-1,2026-08-13,Amazon S3,s3-raw-event-telemetry-logs,,170.35,USD,,True
+cost-2026-08-13-AWS_Data_Transfer,acc-1,2026-08-13,AWS Data Transfer,,,133.85,USD,,True
+cost-2026-08-13-Amazon_EBS,acc-1,2026-08-13,Amazon EBS,vol-0f4b38cd991a021,,97.34,USD,,True
+cost-2026-08-14-Amazon_EC2,acc-1,2026-08-14,Amazon EC2,i-08a9f4c32e5b7a110,,536.45,USD,,True
+cost-2026-08-14-Amazon_RDS,acc-1,2026-08-14,Amazon RDS,db-staging-aurora-writer,,280.42,USD,,True
+cost-2026-08-14-Amazon_S3,acc-1,2026-08-14,Amazon S3,s3-raw-event-telemetry-logs,,170.69,USD,,True
+cost-2026-08-14-AWS_Data_Transfer,acc-1,2026-08-14,AWS Data Transfer,,,134.11,USD,,True
+cost-2026-08-14-Amazon_EBS,acc-1,2026-08-14,Amazon EBS,vol-0f4b38cd991a021,,97.54,USD,,True
+cost-2026-08-15-Amazon_EC2,acc-1,2026-08-15,Amazon EC2,i-08a9f4c32e5b7a110,,380.73,USD,,True
+cost-2026-08-15-Amazon_RDS,acc-1,2026-08-15,Amazon RDS,db-staging-aurora-writer,,199.02,USD,,True
+cost-2026-08-15-Amazon_S3,acc-1,2026-08-15,Amazon S3,s3-raw-event-telemetry-logs,,121.14,USD,,True
+cost-2026-08-15-AWS_Data_Transfer,acc-1,2026-08-15,AWS Data Transfer,,,95.18,USD,,True
+cost-2026-08-15-Amazon_EBS,acc-1,2026-08-15,Amazon EBS,vol-0f4b38cd991a021,,69.22,USD,,True
+cost-2026-08-16-Amazon_EC2,acc-1,2026-08-16,Amazon EC2,i-08a9f4c32e5b7a110,,381.48,USD,,True
+cost-2026-08-16-Amazon_RDS,acc-1,2026-08-16,Amazon RDS,db-staging-aurora-writer,,199.41,USD,,True
+cost-2026-08-16-Amazon_S3,acc-1,2026-08-16,Amazon S3,s3-raw-event-telemetry-logs,,121.38,USD,,True
+cost-2026-08-16-AWS_Data_Transfer,acc-1,2026-08-16,AWS Data Transfer,,,95.37,USD,,True
+cost-2026-08-16-Amazon_EBS,acc-1,2026-08-16,Amazon EBS,vol-0f4b38cd991a021,,69.36,USD,,True
+cost-2026-08-17-Amazon_EC2,acc-1,2026-08-17,Amazon EC2,i-08a9f4c32e5b7a110,,539.62,USD,,True
+cost-2026-08-17-Amazon_RDS,acc-1,2026-08-17,Amazon RDS,db-staging-aurora-writer,,282.07,USD,,True
+cost-2026-08-17-Amazon_S3,acc-1,2026-08-17,Amazon S3,s3-raw-event-telemetry-logs,,171.7,USD,,True
+cost-2026-08-17-AWS_Data_Transfer,acc-1,2026-08-17,AWS Data Transfer,,,134.9,USD,,True
+cost-2026-08-17-Amazon_EBS,acc-1,2026-08-17,Amazon EBS,vol-0f4b38cd991a021,,98.11,USD,,True
+cost-2026-08-18-Amazon_EC2,acc-1,2026-08-18,Amazon EC2,i-08a9f4c32e5b7a110,,540.67,USD,,True
+cost-2026-08-18-Amazon_RDS,acc-1,2026-08-18,Amazon RDS,db-staging-aurora-writer,,282.62,USD,,True
+cost-2026-08-18-Amazon_S3,acc-1,2026-08-18,Amazon S3,s3-raw-event-telemetry-logs,,172.03,USD,,True
+cost-2026-08-18-AWS_Data_Transfer,acc-1,2026-08-18,AWS Data Transfer,,,135.17,USD,,True
+cost-2026-08-18-Amazon_EBS,acc-1,2026-08-18,Amazon EBS,vol-0f4b38cd991a021,,98.3,USD,,True
+cost-2026-08-19-Amazon_EC2,acc-1,2026-08-19,Amazon EC2,i-08a9f4c32e5b7a110,,541.73,USD,,True
+cost-2026-08-19-Amazon_RDS,acc-1,2026-08-19,Amazon RDS,db-staging-aurora-writer,,283.18,USD,,True
+cost-2026-08-19-Amazon_S3,acc-1,2026-08-19,Amazon S3,s3-raw-event-telemetry-logs,,172.37,USD,,True
+cost-2026-08-19-AWS_Data_Transfer,acc-1,2026-08-19,AWS Data Transfer,,,135.43,USD,,True
+cost-2026-08-19-Amazon_EBS,acc-1,2026-08-19,Amazon EBS,vol-0f4b38cd991a021,,98.5,USD,,True
+cost-2026-08-20-Amazon_EC2,acc-1,2026-08-20,Amazon EC2,i-08a9f4c32e5b7a110,,542.78,USD,,True
+cost-2026-08-20-Amazon_RDS,acc-1,2026-08-20,Amazon RDS,db-staging-aurora-writer,,283.73,USD,,True
+cost-2026-08-20-Amazon_S3,acc-1,2026-08-20,Amazon S3,s3-raw-event-telemetry-logs,,172.7,USD,,True
+cost-2026-08-20-AWS_Data_Transfer,acc-1,2026-08-20,AWS Data Transfer,,,135.7,USD,,True
+cost-2026-08-20-Amazon_EBS,acc-1,2026-08-20,Amazon EBS,vol-0f4b38cd991a021,,98.69,USD,,True
+cost-2026-08-21-Amazon_EC2,acc-1,2026-08-21,Amazon EC2,i-08a9f4c32e5b7a110,,543.84,USD,,True
+cost-2026-08-21-Amazon_RDS,acc-1,2026-08-21,Amazon RDS,db-staging-aurora-writer,,284.28,USD,,True
+cost-2026-08-21-Amazon_S3,acc-1,2026-08-21,Amazon S3,s3-raw-event-telemetry-logs,,173.04,USD,,True
+cost-2026-08-21-AWS_Data_Transfer,acc-1,2026-08-21,AWS Data Transfer,,,135.96,USD,,True
+cost-2026-08-21-Amazon_EBS,acc-1,2026-08-21,Amazon EBS,vol-0f4b38cd991a021,,98.88,USD,,True
+cost-2026-08-22-Amazon_EC2,acc-1,2026-08-22,Amazon EC2,i-08a9f4c32e5b7a110,,385.97,USD,,True
+cost-2026-08-22-Amazon_RDS,acc-1,2026-08-22,Amazon RDS,db-staging-aurora-writer,,201.76,USD,,True
+cost-2026-08-22-Amazon_S3,acc-1,2026-08-22,Amazon S3,s3-raw-event-telemetry-logs,,122.81,USD,,True
+cost-2026-08-22-AWS_Data_Transfer,acc-1,2026-08-22,AWS Data Transfer,,,96.49,USD,,True
+cost-2026-08-22-Amazon_EBS,acc-1,2026-08-22,Amazon EBS,vol-0f4b38cd991a021,,70.18,USD,,True
+cost-2026-08-23-Amazon_EC2,acc-1,2026-08-23,Amazon EC2,i-08a9f4c32e5b7a110,,386.72,USD,,True
+cost-2026-08-23-Amazon_RDS,acc-1,2026-08-23,Amazon RDS,db-staging-aurora-writer,,202.15,USD,,True
+cost-2026-08-23-Amazon_S3,acc-1,2026-08-23,Amazon S3,s3-raw-event-telemetry-logs,,123.05,USD,,True
+cost-2026-08-23-AWS_Data_Transfer,acc-1,2026-08-23,AWS Data Transfer,,,96.68,USD,,True
+cost-2026-08-23-Amazon_EBS,acc-1,2026-08-23,Amazon EBS,vol-0f4b38cd991a021,,70.31,USD,,True
+cost-2026-08-24-Amazon_EC2,acc-1,2026-08-24,Amazon EC2,i-08a9f4c32e5b7a110,,547.01,USD,,True
+cost-2026-08-24-Amazon_RDS,acc-1,2026-08-24,Amazon RDS,db-staging-aurora-writer,,285.94,USD,,True
+cost-2026-08-24-Amazon_S3,acc-1,2026-08-24,Amazon S3,s3-raw-event-telemetry-logs,,174.05,USD,,True
+cost-2026-08-24-AWS_Data_Transfer,acc-1,2026-08-24,AWS Data Transfer,,,136.75,USD,,True
+cost-2026-08-24-Amazon_EBS,acc-1,2026-08-24,Amazon EBS,vol-0f4b38cd991a021,,99.46,USD,,True
+cost-2026-08-25-Amazon_EC2,acc-1,2026-08-25,Amazon EC2,i-08a9f4c32e5b7a110,,548.06,USD,,True
+cost-2026-08-25-Amazon_RDS,acc-1,2026-08-25,Amazon RDS,db-staging-aurora-writer,,286.49,USD,,True
+cost-2026-08-25-Amazon_S3,acc-1,2026-08-25,Amazon S3,s3-raw-event-telemetry-logs,,174.38,USD,,True
+cost-2026-08-25-AWS_Data_Transfer,acc-1,2026-08-25,AWS Data Transfer,,,137.02,USD,,True
+cost-2026-08-25-Amazon_EBS,acc-1,2026-08-25,Amazon EBS,vol-0f4b38cd991a021,,99.65,USD,,True
+cost-2026-08-26-Amazon_EC2,acc-1,2026-08-26,Amazon EC2,i-08a9f4c32e5b7a110,,549.12,USD,,True
+cost-2026-08-26-Amazon_RDS,acc-1,2026-08-26,Amazon RDS,db-staging-aurora-writer,,287.04,USD,,True
+cost-2026-08-26-Amazon_S3,acc-1,2026-08-26,Amazon S3,s3-raw-event-telemetry-logs,,174.72,USD,,True
+cost-2026-08-26-AWS_Data_Transfer,acc-1,2026-08-26,AWS Data Transfer,,,137.28,USD,,True
+cost-2026-08-26-Amazon_EBS,acc-1,2026-08-26,Amazon EBS,vol-0f4b38cd991a021,,99.84,USD,,True
+cost-2026-08-27-Amazon_EC2,acc-1,2026-08-27,Amazon EC2,i-08a9f4c32e5b7a110,,550.18,USD,,True
+cost-2026-08-27-Amazon_RDS,acc-1,2026-08-27,Amazon RDS,db-staging-aurora-writer,,287.59,USD,,True
+cost-2026-08-27-Amazon_S3,acc-1,2026-08-27,Amazon S3,s3-raw-event-telemetry-logs,,175.06,USD,,True
+cost-2026-08-27-AWS_Data_Transfer,acc-1,2026-08-27,AWS Data Transfer,,,137.54,USD,,True
+cost-2026-08-27-Amazon_EBS,acc-1,2026-08-27,Amazon EBS,vol-0f4b38cd991a021,,100.03,USD,,True
+cost-2026-08-28-Amazon_EC2,acc-1,2026-08-28,Amazon EC2,i-08a9f4c32e5b7a110,,551.23,USD,,True
+cost-2026-08-28-Amazon_RDS,acc-1,2026-08-28,Amazon RDS,db-staging-aurora-writer,,288.14,USD,,True
+cost-2026-08-28-Amazon_S3,acc-1,2026-08-28,Amazon S3,s3-raw-event-telemetry-logs,,175.39,USD,,True
+cost-2026-08-28-AWS_Data_Transfer,acc-1,2026-08-28,AWS Data Transfer,,,137.81,USD,,True
+cost-2026-08-28-Amazon_EBS,acc-1,2026-08-28,Amazon EBS,vol-0f4b38cd991a021,,100.22,USD,,True
+cost-2026-08-29-Amazon_EC2,acc-1,2026-08-29,Amazon EC2,i-08a9f4c32e5b7a110,,391.2,USD,,True
+cost-2026-08-29-Amazon_RDS,acc-1,2026-08-29,Amazon RDS,db-staging-aurora-writer,,204.49,USD,,True
+cost-2026-08-29-Amazon_S3,acc-1,2026-08-29,Amazon S3,s3-raw-event-telemetry-logs,,124.47,USD,,True
+cost-2026-08-29-AWS_Data_Transfer,acc-1,2026-08-29,AWS Data Transfer,,,97.8,USD,,True
+cost-2026-08-29-Amazon_EBS,acc-1,2026-08-29,Amazon EBS,vol-0f4b38cd991a021,,71.13,USD,,True
+cost-2026-08-30-Amazon_EC2,acc-1,2026-08-30,Amazon EC2,i-08a9f4c32e5b7a110,,391.95,USD,,True
+cost-2026-08-30-Amazon_RDS,acc-1,2026-08-30,Amazon RDS,db-staging-aurora-writer,,204.88,USD,,True
+cost-2026-08-30-Amazon_S3,acc-1,2026-08-30,Amazon S3,s3-raw-event-telemetry-logs,,124.71,USD,,True
+cost-2026-08-30-AWS_Data_Transfer,acc-1,2026-08-30,AWS Data Transfer,,,97.99,USD,,True
+cost-2026-08-30-Amazon_EBS,acc-1,2026-08-30,Amazon EBS,vol-0f4b38cd991a021,,71.26,USD,,True
+cost-2026-08-31-Amazon_EC2,acc-1,2026-08-31,Amazon EC2,i-08a9f4c32e5b7a110,,554.4,USD,,True
+cost-2026-08-31-Amazon_RDS,acc-1,2026-08-31,Amazon RDS,db-staging-aurora-writer,,289.8,USD,,True
+cost-2026-08-31-Amazon_S3,acc-1,2026-08-31,Amazon S3,s3-raw-event-telemetry-logs,,176.4,USD,,True
+cost-2026-08-31-AWS_Data_Transfer,acc-1,2026-08-31,AWS Data Transfer,,,138.6,USD,,True
+cost-2026-08-31-Amazon_EBS,acc-1,2026-08-31,Amazon EBS,vol-0f4b38cd991a021,,100.8,USD,,True
+cost-2026-09-01-Amazon_EC2,acc-1,2026-09-01,Amazon EC2,i-08a9f4c32e5b7a110,,555.46,USD,,True
+cost-2026-09-01-Amazon_RDS,acc-1,2026-09-01,Amazon RDS,db-staging-aurora-writer,,290.35,USD,,True
+cost-2026-09-01-Amazon_S3,acc-1,2026-09-01,Amazon S3,s3-raw-event-telemetry-logs,,176.74,USD,,True
+cost-2026-09-01-AWS_Data_Transfer,acc-1,2026-09-01,AWS Data Transfer,,,138.86,USD,,True
+cost-2026-09-01-Amazon_EBS,acc-1,2026-09-01,Amazon EBS,vol-0f4b38cd991a021,,100.99,USD,,True
+cost-2026-09-02-Amazon_EC2,acc-1,2026-09-02,Amazon EC2,i-08a9f4c32e5b7a110,,556.51,USD,,True
+cost-2026-09-02-Amazon_RDS,acc-1,2026-09-02,Amazon RDS,db-staging-aurora-writer,,290.9,USD,,True
+cost-2026-09-02-Amazon_S3,acc-1,2026-09-02,Amazon S3,s3-raw-event-telemetry-logs,,177.07,USD,,True
+cost-2026-09-02-AWS_Data_Transfer,acc-1,2026-09-02,AWS Data Transfer,,,139.13,USD,,True
+cost-2026-09-02-Amazon_EBS,acc-1,2026-09-02,Amazon EBS,vol-0f4b38cd991a021,,101.18,USD,,True
+cost-2026-09-03-Amazon_EC2,acc-1,2026-09-03,Amazon EC2,i-08a9f4c32e5b7a110,,557.57,USD,,True
+cost-2026-09-03-Amazon_RDS,acc-1,2026-09-03,Amazon RDS,db-staging-aurora-writer,,291.46,USD,,True
+cost-2026-09-03-Amazon_S3,acc-1,2026-09-03,Amazon S3,s3-raw-event-telemetry-logs,,177.41,USD,,True
+cost-2026-09-03-AWS_Data_Transfer,acc-1,2026-09-03,AWS Data Transfer,,,139.39,USD,,True
+cost-2026-09-03-Amazon_EBS,acc-1,2026-09-03,Amazon EBS,vol-0f4b38cd991a021,,101.38,USD,,True
+cost-2026-09-04-Amazon_EC2,acc-1,2026-09-04,Amazon EC2,i-08a9f4c32e5b7a110,,558.62,USD,,True
+cost-2026-09-04-Amazon_RDS,acc-1,2026-09-04,Amazon RDS,db-staging-aurora-writer,,292.01,USD,,True
+cost-2026-09-04-Amazon_S3,acc-1,2026-09-04,Amazon S3,s3-raw-event-telemetry-logs,,177.74,USD,,True
+cost-2026-09-04-AWS_Data_Transfer,acc-1,2026-09-04,AWS Data Transfer,,,139.66,USD,,True
+cost-2026-09-04-Amazon_EBS,acc-1,2026-09-04,Amazon EBS,vol-0f4b38cd991a021,,101.57,USD,,True
+cost-2026-09-05-Amazon_EC2,acc-1,2026-09-05,Amazon EC2,i-08a9f4c32e5b7a110,,396.44,USD,,True
+cost-2026-09-05-Amazon_RDS,acc-1,2026-09-05,Amazon RDS,db-staging-aurora-writer,,207.23,USD,,True
+cost-2026-09-05-Amazon_S3,acc-1,2026-09-05,Amazon S3,s3-raw-event-telemetry-logs,,126.14,USD,,True
+cost-2026-09-05-AWS_Data_Transfer,acc-1,2026-09-05,AWS Data Transfer,,,99.11,USD,,True
+cost-2026-09-05-Amazon_EBS,acc-1,2026-09-05,Amazon EBS,vol-0f4b38cd991a021,,72.08,USD,,True
+cost-2026-09-06-Amazon_EC2,acc-1,2026-09-06,Amazon EC2,i-08a9f4c32e5b7a110,,397.19,USD,,True
+cost-2026-09-06-Amazon_RDS,acc-1,2026-09-06,Amazon RDS,db-staging-aurora-writer,,207.62,USD,,True
+cost-2026-09-06-Amazon_S3,acc-1,2026-09-06,Amazon S3,s3-raw-event-telemetry-logs,,126.38,USD,,True
+cost-2026-09-06-AWS_Data_Transfer,acc-1,2026-09-06,AWS Data Transfer,,,99.3,USD,,True
+cost-2026-09-06-Amazon_EBS,acc-1,2026-09-06,Amazon EBS,vol-0f4b38cd991a021,,72.22,USD,,True
+cost-2026-09-07-Amazon_EC2,acc-1,2026-09-07,Amazon EC2,i-08a9f4c32e5b7a110,,561.79,USD,,True
+cost-2026-09-07-Amazon_RDS,acc-1,2026-09-07,Amazon RDS,db-staging-aurora-writer,,293.66,USD,,True
+cost-2026-09-07-Amazon_S3,acc-1,2026-09-07,Amazon S3,s3-raw-event-telemetry-logs,,178.75,USD,,True
+cost-2026-09-07-AWS_Data_Transfer,acc-1,2026-09-07,AWS Data Transfer,,,140.45,USD,,True
+cost-2026-09-07-Amazon_EBS,acc-1,2026-09-07,Amazon EBS,vol-0f4b38cd991a021,,102.14,USD,,True
+cost-2026-09-08-Amazon_EC2,acc-1,2026-09-08,Amazon EC2,i-08a9f4c32e5b7a110,,562.85,USD,,True
+cost-2026-09-08-Amazon_RDS,acc-1,2026-09-08,Amazon RDS,db-staging-aurora-writer,,294.22,USD,,True
+cost-2026-09-08-Amazon_S3,acc-1,2026-09-08,Amazon S3,s3-raw-event-telemetry-logs,,179.09,USD,,True
+cost-2026-09-08-AWS_Data_Transfer,acc-1,2026-09-08,AWS Data Transfer,,,140.71,USD,,True
+cost-2026-09-08-Amazon_EBS,acc-1,2026-09-08,Amazon EBS,vol-0f4b38cd991a021,,102.34,USD,,True
+cost-2026-09-09-Amazon_EC2,acc-1,2026-09-09,Amazon EC2,i-08a9f4c32e5b7a110,,563.9,USD,,True
+cost-2026-09-09-Amazon_RDS,acc-1,2026-09-09,Amazon RDS,db-staging-aurora-writer,,294.77,USD,,True
+cost-2026-09-09-Amazon_S3,acc-1,2026-09-09,Amazon S3,s3-raw-event-telemetry-logs,,179.42,USD,,True
+cost-2026-09-09-AWS_Data_Transfer,acc-1,2026-09-09,AWS Data Transfer,,,140.98,USD,,True
+cost-2026-09-09-Amazon_EBS,acc-1,2026-09-09,Amazon EBS,vol-0f4b38cd991a021,,102.53,USD,,True
+cost-2026-09-10-Amazon_EC2,acc-1,2026-09-10,Amazon EC2,i-08a9f4c32e5b7a110,,564.96,USD,,True
+cost-2026-09-10-Amazon_RDS,acc-1,2026-09-10,Amazon RDS,db-staging-aurora-writer,,295.32,USD,,True
+cost-2026-09-10-Amazon_S3,acc-1,2026-09-10,Amazon S3,s3-raw-event-telemetry-logs,,179.76,USD,,True
+cost-2026-09-10-AWS_Data_Transfer,acc-1,2026-09-10,AWS Data Transfer,,,141.24,USD,,True
+cost-2026-09-10-Amazon_EBS,acc-1,2026-09-10,Amazon EBS,vol-0f4b38cd991a021,,102.72,USD,,True
+cost-2026-09-11-Amazon_EC2,acc-1,2026-09-11,Amazon EC2,i-08a9f4c32e5b7a110,,566.02,USD,,True
+cost-2026-09-11-Amazon_RDS,acc-1,2026-09-11,Amazon RDS,db-staging-aurora-writer,,295.87,USD,,True
+cost-2026-09-11-Amazon_S3,acc-1,2026-09-11,Amazon S3,s3-raw-event-telemetry-logs,,180.1,USD,,True
+cost-2026-09-11-AWS_Data_Transfer,acc-1,2026-09-11,AWS Data Transfer,,,141.5,USD,,True
+cost-2026-09-11-Amazon_EBS,acc-1,2026-09-11,Amazon EBS,vol-0f4b38cd991a021,,102.91,USD,,True
+cost-2026-09-12-Amazon_EC2,acc-1,2026-09-12,Amazon EC2,i-08a9f4c32e5b7a110,,401.68,USD,,True
+cost-2026-09-12-Amazon_RDS,acc-1,2026-09-12,Amazon RDS,db-staging-aurora-writer,,209.97,USD,,True
+cost-2026-09-12-Amazon_S3,acc-1,2026-09-12,Amazon S3,s3-raw-event-telemetry-logs,,127.81,USD,,True
+cost-2026-09-12-AWS_Data_Transfer,acc-1,2026-09-12,AWS Data Transfer,,,100.42,USD,,True
+cost-2026-09-12-Amazon_EBS,acc-1,2026-09-12,Amazon EBS,vol-0f4b38cd991a021,,73.03,USD,,True
+cost-2026-09-13-Amazon_EC2,acc-1,2026-09-13,Amazon EC2,i-08a9f4c32e5b7a110,,402.42,USD,,True
+cost-2026-09-13-Amazon_RDS,acc-1,2026-09-13,Amazon RDS,db-staging-aurora-writer,,210.36,USD,,True
+cost-2026-09-13-Amazon_S3,acc-1,2026-09-13,Amazon S3,s3-raw-event-telemetry-logs,,128.04,USD,,True
+cost-2026-09-13-AWS_Data_Transfer,acc-1,2026-09-13,AWS Data Transfer,,,100.61,USD,,True
+cost-2026-09-13-Amazon_EBS,acc-1,2026-09-13,Amazon EBS,vol-0f4b38cd991a021,,73.17,USD,,True
+cost-2026-09-14-Amazon_EC2,acc-1,2026-09-14,Amazon EC2,i-08a9f4c32e5b7a110,,569.18,USD,,True
+cost-2026-09-14-Amazon_RDS,acc-1,2026-09-14,Amazon RDS,db-staging-aurora-writer,,297.53,USD,,True
+cost-2026-09-14-Amazon_S3,acc-1,2026-09-14,Amazon S3,s3-raw-event-telemetry-logs,,181.1,USD,,True
+cost-2026-09-14-AWS_Data_Transfer,acc-1,2026-09-14,AWS Data Transfer,,,142.3,USD,,True
+cost-2026-09-14-Amazon_EBS,acc-1,2026-09-14,Amazon EBS,vol-0f4b38cd991a021,,103.49,USD,,True
+cost-2026-09-15-Amazon_EC2,acc-1,2026-09-15,Amazon EC2,i-08a9f4c32e5b7a110,,570.24,USD,,True
+cost-2026-09-15-Amazon_RDS,acc-1,2026-09-15,Amazon RDS,db-staging-aurora-writer,,298.08,USD,,True
+cost-2026-09-15-Amazon_S3,acc-1,2026-09-15,Amazon S3,s3-raw-event-telemetry-logs,,181.44,USD,,True
+cost-2026-09-15-AWS_Data_Transfer,acc-1,2026-09-15,AWS Data Transfer,,,142.56,USD,,True
+cost-2026-09-15-Amazon_EBS,acc-1,2026-09-15,Amazon EBS,vol-0f4b38cd991a021,,103.68,USD,,True
+cost-2026-09-16-Amazon_EC2,acc-1,2026-09-16,Amazon EC2,i-08a9f4c32e5b7a110,,571.3,USD,,True
+cost-2026-09-16-Amazon_RDS,acc-1,2026-09-16,Amazon RDS,db-staging-aurora-writer,,298.63,USD,,True
+cost-2026-09-16-Amazon_S3,acc-1,2026-09-16,Amazon S3,s3-raw-event-telemetry-logs,,181.78,USD,,True
+cost-2026-09-16-AWS_Data_Transfer,acc-1,2026-09-16,AWS Data Transfer,,,142.82,USD,,True
+cost-2026-09-16-Amazon_EBS,acc-1,2026-09-16,Amazon EBS,vol-0f4b38cd991a021,,103.87,USD,,True
+cost-2026-09-17-Amazon_EC2,acc-1,2026-09-17,Amazon EC2,i-08a9f4c32e5b7a110,,572.35,USD,,True
+cost-2026-09-17-Amazon_RDS,acc-1,2026-09-17,Amazon RDS,db-staging-aurora-writer,,299.18,USD,,True
+cost-2026-09-17-Amazon_S3,acc-1,2026-09-17,Amazon S3,s3-raw-event-telemetry-logs,,182.11,USD,,True
+cost-2026-09-17-AWS_Data_Transfer,acc-1,2026-09-17,AWS Data Transfer,,,143.09,USD,,True
+cost-2026-09-17-Amazon_EBS,acc-1,2026-09-17,Amazon EBS,vol-0f4b38cd991a021,,104.06,USD,,True
+cost-2026-09-18-Amazon_EC2,acc-1,2026-09-18,Amazon EC2,i-08a9f4c32e5b7a110,,573.41,USD,,True
+cost-2026-09-18-Amazon_RDS,acc-1,2026-09-18,Amazon RDS,db-staging-aurora-writer,,299.74,USD,,True
+cost-2026-09-18-Amazon_S3,acc-1,2026-09-18,Amazon S3,s3-raw-event-telemetry-logs,,182.45,USD,,True
+cost-2026-09-18-AWS_Data_Transfer,acc-1,2026-09-18,AWS Data Transfer,,,143.35,USD,,True
+cost-2026-09-18-Amazon_EBS,acc-1,2026-09-18,Amazon EBS,vol-0f4b38cd991a021,,104.26,USD,,True
+cost-2026-09-19-Amazon_EC2,acc-1,2026-09-19,Amazon EC2,i-08a9f4c32e5b7a110,,406.91,USD,,True
+cost-2026-09-19-Amazon_RDS,acc-1,2026-09-19,Amazon RDS,db-staging-aurora-writer,,212.7,USD,,True
+cost-2026-09-19-Amazon_S3,acc-1,2026-09-19,Amazon S3,s3-raw-event-telemetry-logs,,129.47,USD,,True
+cost-2026-09-19-AWS_Data_Transfer,acc-1,2026-09-19,AWS Data Transfer,,,101.73,USD,,True
+cost-2026-09-19-Amazon_EBS,acc-1,2026-09-19,Amazon EBS,vol-0f4b38cd991a021,,73.98,USD,,True
+cost-2026-09-20-Amazon_EC2,acc-1,2026-09-20,Amazon EC2,i-08a9f4c32e5b7a110,,407.66,USD,,True
+cost-2026-09-20-Amazon_RDS,acc-1,2026-09-20,Amazon RDS,db-staging-aurora-writer,,213.1,USD,,True
+cost-2026-09-20-Amazon_S3,acc-1,2026-09-20,Amazon S3,s3-raw-event-telemetry-logs,,129.71,USD,,True
+cost-2026-09-20-AWS_Data_Transfer,acc-1,2026-09-20,AWS Data Transfer,,,101.92,USD,,True
+cost-2026-09-20-Amazon_EBS,acc-1,2026-09-20,Amazon EBS,vol-0f4b38cd991a021,,74.12,USD,,True
+cost-2026-09-21-Amazon_EC2,acc-1,2026-09-21,Amazon EC2,i-08a9f4c32e5b7a110,,576.58,USD,,True
+cost-2026-09-21-Amazon_RDS,acc-1,2026-09-21,Amazon RDS,db-staging-aurora-writer,,301.39,USD,,True
+cost-2026-09-21-Amazon_S3,acc-1,2026-09-21,Amazon S3,s3-raw-event-telemetry-logs,,183.46,USD,,True
+cost-2026-09-21-AWS_Data_Transfer,acc-1,2026-09-21,AWS Data Transfer,,,144.14,USD,,True
+cost-2026-09-21-Amazon_EBS,acc-1,2026-09-21,Amazon EBS,vol-0f4b38cd991a021,,104.83,USD,,True
+cost-2026-09-22-Amazon_EC2,acc-1,2026-09-22,Amazon EC2,i-08a9f4c32e5b7a110,,577.63,USD,,True
+cost-2026-09-22-Amazon_RDS,acc-1,2026-09-22,Amazon RDS,db-staging-aurora-writer,,301.94,USD,,True
+cost-2026-09-22-Amazon_S3,acc-1,2026-09-22,Amazon S3,s3-raw-event-telemetry-logs,,183.79,USD,,True
+cost-2026-09-22-AWS_Data_Transfer,acc-1,2026-09-22,AWS Data Transfer,,,144.41,USD,,True
+cost-2026-09-22-Amazon_EBS,acc-1,2026-09-22,Amazon EBS,vol-0f4b38cd991a021,,105.02,USD,,True
+cost-2026-09-23-Amazon_EC2,acc-1,2026-09-23,Amazon EC2,i-08a9f4c32e5b7a110,,578.69,USD,,True
+cost-2026-09-23-Amazon_RDS,acc-1,2026-09-23,Amazon RDS,db-staging-aurora-writer,,302.5,USD,,True
+cost-2026-09-23-Amazon_S3,acc-1,2026-09-23,Amazon S3,s3-raw-event-telemetry-logs,,184.13,USD,,True
+cost-2026-09-23-AWS_Data_Transfer,acc-1,2026-09-23,AWS Data Transfer,,,144.67,USD,,True
+cost-2026-09-23-Amazon_EBS,acc-1,2026-09-23,Amazon EBS,vol-0f4b38cd991a021,,105.22,USD,,True
+cost-2026-09-24-Amazon_EC2,acc-1,2026-09-24,Amazon EC2,i-08a9f4c32e5b7a110,,579.74,USD,,True
+cost-2026-09-24-Amazon_RDS,acc-1,2026-09-24,Amazon RDS,db-staging-aurora-writer,,303.05,USD,,True
+cost-2026-09-24-Amazon_S3,acc-1,2026-09-24,Amazon S3,s3-raw-event-telemetry-logs,,184.46,USD,,True
+cost-2026-09-24-AWS_Data_Transfer,acc-1,2026-09-24,AWS Data Transfer,,,144.94,USD,,True
+cost-2026-09-24-Amazon_EBS,acc-1,2026-09-24,Amazon EBS,vol-0f4b38cd991a021,,105.41,USD,,True
+cost-2026-09-25-Amazon_EC2,acc-1,2026-09-25,Amazon EC2,i-08a9f4c32e5b7a110,,580.8,USD,,True
+cost-2026-09-25-Amazon_RDS,acc-1,2026-09-25,Amazon RDS,db-staging-aurora-writer,,303.6,USD,,True
+cost-2026-09-25-Amazon_S3,acc-1,2026-09-25,Amazon S3,s3-raw-event-telemetry-logs,,184.8,USD,,True
+cost-2026-09-25-AWS_Data_Transfer,acc-1,2026-09-25,AWS Data Transfer,,,145.2,USD,,True
+cost-2026-09-25-Amazon_EBS,acc-1,2026-09-25,Amazon EBS,vol-0f4b38cd991a021,,105.6,USD,,True
+cost-2026-09-26-Amazon_EC2,acc-1,2026-09-26,Amazon EC2,i-08a9f4c32e5b7a110,,412.15,USD,,True
+cost-2026-09-26-Amazon_RDS,acc-1,2026-09-26,Amazon RDS,db-staging-aurora-writer,,215.44,USD,,True
+cost-2026-09-26-Amazon_S3,acc-1,2026-09-26,Amazon S3,s3-raw-event-telemetry-logs,,131.14,USD,,True
+cost-2026-09-26-AWS_Data_Transfer,acc-1,2026-09-26,AWS Data Transfer,,,103.04,USD,,True
+cost-2026-09-26-Amazon_EBS,acc-1,2026-09-26,Amazon EBS,vol-0f4b38cd991a021,,74.94,USD,,True
+cost-2026-09-27-Amazon_EC2,acc-1,2026-09-27,Amazon EC2,i-08a9f4c32e5b7a110,,412.9,USD,,True
+cost-2026-09-27-Amazon_RDS,acc-1,2026-09-27,Amazon RDS,db-staging-aurora-writer,,215.83,USD,,True
+cost-2026-09-27-Amazon_S3,acc-1,2026-09-27,Amazon S3,s3-raw-event-telemetry-logs,,131.38,USD,,True
+cost-2026-09-27-AWS_Data_Transfer,acc-1,2026-09-27,AWS Data Transfer,,,103.22,USD,,True
+cost-2026-09-27-Amazon_EBS,acc-1,2026-09-27,Amazon EBS,vol-0f4b38cd991a021,,75.07,USD,,True
+cost-2026-09-28-Amazon_EC2,acc-1,2026-09-28,Amazon EC2,i-08a9f4c32e5b7a110,,583.97,USD,,True
+cost-2026-09-28-Amazon_RDS,acc-1,2026-09-28,Amazon RDS,db-staging-aurora-writer,,305.26,USD,,True
+cost-2026-09-28-Amazon_S3,acc-1,2026-09-28,Amazon S3,s3-raw-event-telemetry-logs,,185.81,USD,,True
+cost-2026-09-28-AWS_Data_Transfer,acc-1,2026-09-28,AWS Data Transfer,,,145.99,USD,,True
+cost-2026-09-28-Amazon_EBS,acc-1,2026-09-28,Amazon EBS,vol-0f4b38cd991a021,,106.18,USD,,True
+cost-2026-09-29-Amazon_EC2,acc-1,2026-09-29,Amazon EC2,i-08a9f4c32e5b7a110,,585.02,USD,,True
+cost-2026-09-29-Amazon_RDS,acc-1,2026-09-29,Amazon RDS,db-staging-aurora-writer,,305.81,USD,,True
+cost-2026-09-29-Amazon_S3,acc-1,2026-09-29,Amazon S3,s3-raw-event-telemetry-logs,,186.14,USD,,True
+cost-2026-09-29-AWS_Data_Transfer,acc-1,2026-09-29,AWS Data Transfer,,,146.26,USD,,True
+cost-2026-09-29-Amazon_EBS,acc-1,2026-09-29,Amazon EBS,vol-0f4b38cd991a021,,106.37,USD,,True
+cost-2026-09-30-Amazon_EC2,acc-1,2026-09-30,Amazon EC2,i-08a9f4c32e5b7a110,,586.08,USD,,True
+cost-2026-09-30-Amazon_RDS,acc-1,2026-09-30,Amazon RDS,db-staging-aurora-writer,,306.36,USD,,True
+cost-2026-09-30-Amazon_S3,acc-1,2026-09-30,Amazon S3,s3-raw-event-telemetry-logs,,186.48,USD,,True
+cost-2026-09-30-AWS_Data_Transfer,acc-1,2026-09-30,AWS Data Transfer,,,146.52,USD,,True
+cost-2026-09-30-Amazon_EBS,acc-1,2026-09-30,Amazon EBS,vol-0f4b38cd991a021,,106.56,USD,,True
+cost-2026-10-01-Amazon_EC2,acc-1,2026-10-01,Amazon EC2,i-08a9f4c32e5b7a110,,587.14,USD,,True
+cost-2026-10-01-Amazon_RDS,acc-1,2026-10-01,Amazon RDS,db-staging-aurora-writer,,306.91,USD,,True
+cost-2026-10-01-Amazon_S3,acc-1,2026-10-01,Amazon S3,s3-raw-event-telemetry-logs,,186.82,USD,,True
+cost-2026-10-01-AWS_Data_Transfer,acc-1,2026-10-01,AWS Data Transfer,,,146.78,USD,,True
+cost-2026-10-01-Amazon_EBS,acc-1,2026-10-01,Amazon EBS,vol-0f4b38cd991a021,,106.75,USD,,True
+cost-2026-10-02-Amazon_EC2,acc-1,2026-10-02,Amazon EC2,i-08a9f4c32e5b7a110,,588.19,USD,,True
+cost-2026-10-02-Amazon_RDS,acc-1,2026-10-02,Amazon RDS,db-staging-aurora-writer,,307.46,USD,,True
+cost-2026-10-02-Amazon_S3,acc-1,2026-10-02,Amazon S3,s3-raw-event-telemetry-logs,,187.15,USD,,True
+cost-2026-10-02-AWS_Data_Transfer,acc-1,2026-10-02,AWS Data Transfer,,,147.05,USD,,True
+cost-2026-10-02-Amazon_EBS,acc-1,2026-10-02,Amazon EBS,vol-0f4b38cd991a021,,106.94,USD,,True
+cost-2026-10-03-Amazon_EC2,acc-1,2026-10-03,Amazon EC2,i-08a9f4c32e5b7a110,,417.38,USD,,True
+cost-2026-10-03-Amazon_RDS,acc-1,2026-10-03,Amazon RDS,db-staging-aurora-writer,,218.18,USD,,True
+cost-2026-10-03-Amazon_S3,acc-1,2026-10-03,Amazon S3,s3-raw-event-telemetry-logs,,132.8,USD,,True
+cost-2026-10-03-AWS_Data_Transfer,acc-1,2026-10-03,AWS Data Transfer,,,104.35,USD,,True
+cost-2026-10-03-Amazon_EBS,acc-1,2026-10-03,Amazon EBS,vol-0f4b38cd991a021,,75.89,USD,,True
+cost-2026-10-04-Amazon_EC2,acc-1,2026-10-04,Amazon EC2,i-08a9f4c32e5b7a110,,418.13,USD,,True
+cost-2026-10-04-Amazon_RDS,acc-1,2026-10-04,Amazon RDS,db-staging-aurora-writer,,218.57,USD,,True
+cost-2026-10-04-Amazon_S3,acc-1,2026-10-04,Amazon S3,s3-raw-event-telemetry-logs,,133.04,USD,,True
+cost-2026-10-04-AWS_Data_Transfer,acc-1,2026-10-04,AWS Data Transfer,,,104.53,USD,,True
+cost-2026-10-04-Amazon_EBS,acc-1,2026-10-04,Amazon EBS,vol-0f4b38cd991a021,,76.02,USD,,True
+cost-2026-10-05-Amazon_EC2,acc-1,2026-10-05,Amazon EC2,i-08a9f4c32e5b7a110,,591.36,USD,,True
+cost-2026-10-05-Amazon_RDS,acc-1,2026-10-05,Amazon RDS,db-staging-aurora-writer,,309.12,USD,,True
+cost-2026-10-05-Amazon_S3,acc-1,2026-10-05,Amazon S3,s3-raw-event-telemetry-logs,,188.16,USD,,True
+cost-2026-10-05-AWS_Data_Transfer,acc-1,2026-10-05,AWS Data Transfer,,,147.84,USD,,True
+cost-2026-10-05-Amazon_EBS,acc-1,2026-10-05,Amazon EBS,vol-0f4b38cd991a021,,107.52,USD,,True
+cost-2026-10-06-Amazon_EC2,acc-1,2026-10-06,Amazon EC2,i-08a9f4c32e5b7a110,,592.42,USD,,True
+cost-2026-10-06-Amazon_RDS,acc-1,2026-10-06,Amazon RDS,db-staging-aurora-writer,,309.67,USD,,True
+cost-2026-10-06-Amazon_S3,acc-1,2026-10-06,Amazon S3,s3-raw-event-telemetry-logs,,188.5,USD,,True
+cost-2026-10-06-AWS_Data_Transfer,acc-1,2026-10-06,AWS Data Transfer,,,148.1,USD,,True
+cost-2026-10-06-Amazon_EBS,acc-1,2026-10-06,Amazon EBS,vol-0f4b38cd991a021,,107.71,USD,,True
+cost-2026-10-07-Amazon_EC2,acc-1,2026-10-07,Amazon EC2,i-08a9f4c32e5b7a110,,593.47,USD,,True
+cost-2026-10-07-Amazon_RDS,acc-1,2026-10-07,Amazon RDS,db-staging-aurora-writer,,310.22,USD,,True
+cost-2026-10-07-Amazon_S3,acc-1,2026-10-07,Amazon S3,s3-raw-event-telemetry-logs,,188.83,USD,,True
+cost-2026-10-07-AWS_Data_Transfer,acc-1,2026-10-07,AWS Data Transfer,,,148.37,USD,,True
+cost-2026-10-07-Amazon_EBS,acc-1,2026-10-07,Amazon EBS,vol-0f4b38cd991a021,,107.9,USD,,True
+cost-2026-10-08-Amazon_EC2,acc-1,2026-10-08,Amazon EC2,i-08a9f4c32e5b7a110,,594.53,USD,,True
+cost-2026-10-08-Amazon_RDS,acc-1,2026-10-08,Amazon RDS,db-staging-aurora-writer,,310.78,USD,,True
+cost-2026-10-08-Amazon_S3,acc-1,2026-10-08,Amazon S3,s3-raw-event-telemetry-logs,,189.17,USD,,True
+cost-2026-10-08-AWS_Data_Transfer,acc-1,2026-10-08,AWS Data Transfer,,,148.63,USD,,True
+cost-2026-10-08-Amazon_EBS,acc-1,2026-10-08,Amazon EBS,vol-0f4b38cd991a021,,108.1,USD,,True
+cost-2026-10-09-Amazon_EC2,acc-1,2026-10-09,Amazon EC2,i-08a9f4c32e5b7a110,,595.58,USD,,True
+cost-2026-10-09-Amazon_RDS,acc-1,2026-10-09,Amazon RDS,db-staging-aurora-writer,,311.33,USD,,True
+cost-2026-10-09-Amazon_S3,acc-1,2026-10-09,Amazon S3,s3-raw-event-telemetry-logs,,189.5,USD,,True
+cost-2026-10-09-AWS_Data_Transfer,acc-1,2026-10-09,AWS Data Transfer,,,148.9,USD,,True
+cost-2026-10-09-Amazon_EBS,acc-1,2026-10-09,Amazon EBS,vol-0f4b38cd991a021,,108.29,USD,,True
+cost-2026-10-10-Amazon_EC2,acc-1,2026-10-10,Amazon EC2,i-08a9f4c32e5b7a110,,422.62,USD,,True
+cost-2026-10-10-Amazon_RDS,acc-1,2026-10-10,Amazon RDS,db-staging-aurora-writer,,220.91,USD,,True
+cost-2026-10-10-Amazon_S3,acc-1,2026-10-10,Amazon S3,s3-raw-event-telemetry-logs,,134.47,USD,,True
+cost-2026-10-10-AWS_Data_Transfer,acc-1,2026-10-10,AWS Data Transfer,,,105.65,USD,,True
+cost-2026-10-10-Amazon_EBS,acc-1,2026-10-10,Amazon EBS,vol-0f4b38cd991a021,,76.84,USD,,True
+cost-2026-10-11-Amazon_EC2,acc-1,2026-10-11,Amazon EC2,i-08a9f4c32e5b7a110,,423.37,USD,,True
+cost-2026-10-11-Amazon_RDS,acc-1,2026-10-11,Amazon RDS,db-staging-aurora-writer,,221.31,USD,,True
+cost-2026-10-11-Amazon_S3,acc-1,2026-10-11,Amazon S3,s3-raw-event-telemetry-logs,,134.71,USD,,True
+cost-2026-10-11-AWS_Data_Transfer,acc-1,2026-10-11,AWS Data Transfer,,,105.84,USD,,True
+cost-2026-10-11-Amazon_EBS,acc-1,2026-10-11,Amazon EBS,vol-0f4b38cd991a021,,76.98,USD,,True
+cost-2026-10-12-Amazon_EC2,acc-1,2026-10-12,Amazon EC2,i-08a9f4c32e5b7a110,,598.75,USD,,True
+cost-2026-10-12-Amazon_RDS,acc-1,2026-10-12,Amazon RDS,db-staging-aurora-writer,,312.98,USD,,True
+cost-2026-10-12-Amazon_S3,acc-1,2026-10-12,Amazon S3,s3-raw-event-telemetry-logs,,190.51,USD,,True
+cost-2026-10-12-AWS_Data_Transfer,acc-1,2026-10-12,AWS Data Transfer,,,149.69,USD,,True
+cost-2026-10-12-Amazon_EBS,acc-1,2026-10-12,Amazon EBS,vol-0f4b38cd991a021,,108.86,USD,,True
+cost-2026-10-13-Amazon_EC2,acc-1,2026-10-13,Amazon EC2,i-08a9f4c32e5b7a110,,599.81,USD,,True
+cost-2026-10-13-Amazon_RDS,acc-1,2026-10-13,Amazon RDS,db-staging-aurora-writer,,313.54,USD,,True
+cost-2026-10-13-Amazon_S3,acc-1,2026-10-13,Amazon S3,s3-raw-event-telemetry-logs,,190.85,USD,,True
+cost-2026-10-13-AWS_Data_Transfer,acc-1,2026-10-13,AWS Data Transfer,,,149.95,USD,,True
+cost-2026-10-13-Amazon_EBS,acc-1,2026-10-13,Amazon EBS,vol-0f4b38cd991a021,,109.06,USD,,True
+cost-2026-10-14-Amazon_EC2,acc-1,2026-10-14,Amazon EC2,i-08a9f4c32e5b7a110,,600.86,USD,,True
+cost-2026-10-14-Amazon_RDS,acc-1,2026-10-14,Amazon RDS,db-staging-aurora-writer,,314.09,USD,,True
+cost-2026-10-14-Amazon_S3,acc-1,2026-10-14,Amazon S3,s3-raw-event-telemetry-logs,,191.18,USD,,True
+cost-2026-10-14-AWS_Data_Transfer,acc-1,2026-10-14,AWS Data Transfer,,,150.22,USD,,True
+cost-2026-10-14-Amazon_EBS,acc-1,2026-10-14,Amazon EBS,vol-0f4b38cd991a021,,109.25,USD,,True
+cost-2026-10-15-Amazon_EC2,acc-1,2026-10-15,Amazon EC2,i-08a9f4c32e5b7a110,,601.92,USD,,True
+cost-2026-10-15-Amazon_RDS,acc-1,2026-10-15,Amazon RDS,db-staging-aurora-writer,,314.64,USD,,True
+cost-2026-10-15-Amazon_S3,acc-1,2026-10-15,Amazon S3,s3-raw-event-telemetry-logs,,191.52,USD,,True
+cost-2026-10-15-AWS_Data_Transfer,acc-1,2026-10-15,AWS Data Transfer,,,150.48,USD,,True
+cost-2026-10-15-Amazon_EBS,acc-1,2026-10-15,Amazon EBS,vol-0f4b38cd991a021,,109.44,USD,,True
+cost-2026-10-16-Amazon_EC2,acc-1,2026-10-16,Amazon EC2,i-08a9f4c32e5b7a110,,602.98,USD,,True
+cost-2026-10-16-Amazon_RDS,acc-1,2026-10-16,Amazon RDS,db-staging-aurora-writer,,315.19,USD,,True
+cost-2026-10-16-Amazon_S3,acc-1,2026-10-16,Amazon S3,s3-raw-event-telemetry-logs,,191.86,USD,,True
+cost-2026-10-16-AWS_Data_Transfer,acc-1,2026-10-16,AWS Data Transfer,,,150.74,USD,,True
+cost-2026-10-16-Amazon_EBS,acc-1,2026-10-16,Amazon EBS,vol-0f4b38cd991a021,,109.63,USD,,True
+cost-2026-10-17-Amazon_EC2,acc-1,2026-10-17,Amazon EC2,i-08a9f4c32e5b7a110,,427.86,USD,,True
+cost-2026-10-17-Amazon_RDS,acc-1,2026-10-17,Amazon RDS,db-staging-aurora-writer,,223.65,USD,,True
+cost-2026-10-17-Amazon_S3,acc-1,2026-10-17,Amazon S3,s3-raw-event-telemetry-logs,,136.14,USD,,True
+cost-2026-10-17-AWS_Data_Transfer,acc-1,2026-10-17,AWS Data Transfer,,,106.96,USD,,True
+cost-2026-10-17-Amazon_EBS,acc-1,2026-10-17,Amazon EBS,vol-0f4b38cd991a021,,77.79,USD,,True
+cost-2026-10-18-Amazon_EC2,acc-1,2026-10-18,Amazon EC2,i-08a9f4c32e5b7a110,,428.6,USD,,True
+cost-2026-10-18-Amazon_RDS,acc-1,2026-10-18,Amazon RDS,db-staging-aurora-writer,,224.04,USD,,True
+cost-2026-10-18-Amazon_S3,acc-1,2026-10-18,Amazon S3,s3-raw-event-telemetry-logs,,136.37,USD,,True
+cost-2026-10-18-AWS_Data_Transfer,acc-1,2026-10-18,AWS Data Transfer,,,107.15,USD,,True
+cost-2026-10-18-Amazon_EBS,acc-1,2026-10-18,Amazon EBS,vol-0f4b38cd991a021,,77.93,USD,,True
+cost-2026-10-19-Amazon_EC2,acc-1,2026-10-19,Amazon EC2,i-08a9f4c32e5b7a110,,606.14,USD,,True
+cost-2026-10-19-Amazon_RDS,acc-1,2026-10-19,Amazon RDS,db-staging-aurora-writer,,316.85,USD,,True
+cost-2026-10-19-Amazon_S3,acc-1,2026-10-19,Amazon S3,s3-raw-event-telemetry-logs,,192.86,USD,,True
+cost-2026-10-19-AWS_Data_Transfer,acc-1,2026-10-19,AWS Data Transfer,,,151.54,USD,,True
+cost-2026-10-19-Amazon_EBS,acc-1,2026-10-19,Amazon EBS,vol-0f4b38cd991a021,,110.21,USD,,True
+cost-2026-10-20-Amazon_EC2,acc-1,2026-10-20,Amazon EC2,i-08a9f4c32e5b7a110,,607.2,USD,,True
+cost-2026-10-20-Amazon_RDS,acc-1,2026-10-20,Amazon RDS,db-staging-aurora-writer,,317.4,USD,,True
+cost-2026-10-20-Amazon_S3,acc-1,2026-10-20,Amazon S3,s3-raw-event-telemetry-logs,,193.2,USD,,True
+cost-2026-10-20-AWS_Data_Transfer,acc-1,2026-10-20,AWS Data Transfer,,,151.8,USD,,True
+cost-2026-10-20-Amazon_EBS,acc-1,2026-10-20,Amazon EBS,vol-0f4b38cd991a021,,110.4,USD,,True
+cost-2026-10-21-Amazon_EC2,acc-1,2026-10-21,Amazon EC2,i-08a9f4c32e5b7a110,,608.26,USD,,True
+cost-2026-10-21-Amazon_RDS,acc-1,2026-10-21,Amazon RDS,db-staging-aurora-writer,,317.95,USD,,True
+cost-2026-10-21-Amazon_S3,acc-1,2026-10-21,Amazon S3,s3-raw-event-telemetry-logs,,193.54,USD,,True
+cost-2026-10-21-AWS_Data_Transfer,acc-1,2026-10-21,AWS Data Transfer,,,152.06,USD,,True
+cost-2026-10-21-Amazon_EBS,acc-1,2026-10-21,Amazon EBS,vol-0f4b38cd991a021,,110.59,USD,,True
+cost-2026-10-22-Amazon_EC2,acc-1,2026-10-22,Amazon EC2,i-08a9f4c32e5b7a110,,609.31,USD,,True
+cost-2026-10-22-Amazon_RDS,acc-1,2026-10-22,Amazon RDS,db-staging-aurora-writer,,318.5,USD,,True
+cost-2026-10-22-Amazon_S3,acc-1,2026-10-22,Amazon S3,s3-raw-event-telemetry-logs,,208.87,USD,,True
+cost-2026-10-22-AWS_Data_Transfer,acc-1,2026-10-22,AWS Data Transfer,,,152.33,USD,,True
+cost-2026-10-22-Amazon_EBS,acc-1,2026-10-22,Amazon EBS,vol-0f4b38cd991a021,,110.78,USD,,True
+cost-2026-10-23-Amazon_EC2,acc-1,2026-10-23,Amazon EC2,i-08a9f4c32e5b7a110,,610.37,USD,,True
+cost-2026-10-23-Amazon_RDS,acc-1,2026-10-23,Amazon RDS,db-staging-aurora-writer,,319.06,USD,,True
+cost-2026-10-23-Amazon_S3,acc-1,2026-10-23,Amazon S3,s3-raw-event-telemetry-logs,,224.21,USD,,True
+cost-2026-10-23-AWS_Data_Transfer,acc-1,2026-10-23,AWS Data Transfer,,,152.59,USD,,True
+cost-2026-10-23-Amazon_EBS,acc-1,2026-10-23,Amazon EBS,vol-0f4b38cd991a021,,110.98,USD,,True
+cost-2026-10-24-Amazon_EC2,acc-1,2026-10-24,Amazon EC2,i-08a9f4c32e5b7a110,,433.09,USD,,True
+cost-2026-10-24-Amazon_RDS,acc-1,2026-10-24,Amazon RDS,db-staging-aurora-writer,,226.39,USD,,True
+cost-2026-10-24-Amazon_S3,acc-1,2026-10-24,Amazon S3,s3-raw-event-telemetry-logs,,182.8,USD,,True
+cost-2026-10-24-AWS_Data_Transfer,acc-1,2026-10-24,AWS Data Transfer,,,108.27,USD,,True
+cost-2026-10-24-Amazon_EBS,acc-1,2026-10-24,Amazon EBS,vol-0f4b38cd991a021,,78.74,USD,,True
+cost-2026-10-25-Amazon_EC2,acc-1,2026-10-25,Amazon EC2,i-08a9f4c32e5b7a110,,433.84,USD,,True
+cost-2026-10-25-Amazon_RDS,acc-1,2026-10-25,Amazon RDS,db-staging-aurora-writer,,226.78,USD,,True
+cost-2026-10-25-Amazon_S3,acc-1,2026-10-25,Amazon S3,s3-raw-event-telemetry-logs,,198.04,USD,,True
+cost-2026-10-25-AWS_Data_Transfer,acc-1,2026-10-25,AWS Data Transfer,,,108.46,USD,,True
+cost-2026-10-25-Amazon_EBS,acc-1,2026-10-25,Amazon EBS,vol-0f4b38cd991a021,,78.88,USD,,True
+cost-2026-10-26-Amazon_EC2,acc-1,2026-10-26,Amazon EC2,i-08a9f4c32e5b7a110,,613.54,USD,,True
+cost-2026-10-26-Amazon_RDS,acc-1,2026-10-26,Amazon RDS,db-staging-aurora-writer,,320.71,USD,,True
+cost-2026-10-26-Amazon_S3,acc-1,2026-10-26,Amazon S3,s3-raw-event-telemetry-logs,,270.22,USD,,True
+cost-2026-10-26-AWS_Data_Transfer,acc-1,2026-10-26,AWS Data Transfer,,,153.38,USD,,True
+cost-2026-10-26-Amazon_EBS,acc-1,2026-10-26,Amazon EBS,vol-0f4b38cd991a021,,111.55,USD,,True
+cost-2026-10-27-Amazon_EC2,acc-1,2026-10-27,Amazon EC2,i-08a9f4c32e5b7a110,,614.59,USD,,True
+cost-2026-10-27-Amazon_RDS,acc-1,2026-10-27,Amazon RDS,db-staging-aurora-writer,,321.26,USD,,True
+cost-2026-10-27-Amazon_S3,acc-1,2026-10-27,Amazon S3,s3-raw-event-telemetry-logs,,285.55,USD,,True
+cost-2026-10-27-AWS_Data_Transfer,acc-1,2026-10-27,AWS Data Transfer,,,153.65,USD,,True
+cost-2026-10-27-Amazon_EBS,acc-1,2026-10-27,Amazon EBS,vol-0f4b38cd991a021,,111.74,USD,,True
+cost-2026-10-28-Amazon_EC2,acc-1,2026-10-28,Amazon EC2,i-08a9f4c32e5b7a110,,615.65,USD,,True
+cost-2026-10-28-Amazon_RDS,acc-1,2026-10-28,Amazon RDS,db-staging-aurora-writer,,321.82,USD,,True
+cost-2026-10-28-Amazon_S3,acc-1,2026-10-28,Amazon S3,s3-raw-event-telemetry-logs,,300.89,USD,,True
+cost-2026-10-28-AWS_Data_Transfer,acc-1,2026-10-28,AWS Data Transfer,,,153.91,USD,,True
+cost-2026-10-28-Amazon_EBS,acc-1,2026-10-28,Amazon EBS,vol-0f4b38cd991a021,,111.94,USD,,True
+cost-2026-10-29-Amazon_EC2,acc-1,2026-10-29,Amazon EC2,i-08a9f4c32e5b7a110,,2166.7,USD,,True
+cost-2026-10-29-Amazon_RDS,acc-1,2026-10-29,Amazon RDS,db-staging-aurora-writer,,322.37,USD,,True
+cost-2026-10-29-Amazon_S3,acc-1,2026-10-29,Amazon S3,s3-raw-event-telemetry-logs,,316.22,USD,,True
+cost-2026-10-29-AWS_Data_Transfer,acc-1,2026-10-29,AWS Data Transfer,,,154.18,USD,,True
+cost-2026-10-29-Amazon_EBS,acc-1,2026-10-29,Amazon EBS,vol-0f4b38cd991a021,,112.13,USD,,True
+cost-2026-10-30-Amazon_EC2,acc-1,2026-10-30,Amazon EC2,i-08a9f4c32e5b7a110,,617.76,USD,,True
+cost-2026-10-30-Amazon_RDS,acc-1,2026-10-30,Amazon RDS,db-staging-aurora-writer,,322.92,USD,,True
+cost-2026-10-30-Amazon_S3,acc-1,2026-10-30,Amazon S3,s3-raw-event-telemetry-logs,,331.56,USD,,True
+cost-2026-10-30-AWS_Data_Transfer,acc-1,2026-10-30,AWS Data Transfer,,,154.44,USD,,True
+cost-2026-10-30-Amazon_EBS,acc-1,2026-10-30,Amazon EBS,vol-0f4b38cd991a021,,112.32,USD,,True
+cost-2026-10-31-Amazon_EC2,acc-1,2026-10-31,Amazon EC2,i-08a9f4c32e5b7a110,,438.33,USD,,True
+cost-2026-10-31-Amazon_RDS,acc-1,2026-10-31,Amazon RDS,db-staging-aurora-writer,,229.13,USD,,True
+cost-2026-10-31-Amazon_S3,acc-1,2026-10-31,Amazon S3,s3-raw-event-telemetry-logs,,289.47,USD,,True
+cost-2026-10-31-AWS_Data_Transfer,acc-1,2026-10-31,AWS Data Transfer,,,109.58,USD,,True
+cost-2026-10-31-Amazon_EBS,acc-1,2026-10-31,Amazon EBS,vol-0f4b38cd991a021,,79.7,USD,,True
+cost-2026-11-01-Amazon_EC2,acc-1,2026-11-01,Amazon EC2,i-08a9f4c32e5b7a110,,439.08,USD,,True
+cost-2026-11-01-Amazon_RDS,acc-1,2026-11-01,Amazon RDS,db-staging-aurora-writer,,229.52,USD,,True
+cost-2026-11-01-Amazon_S3,acc-1,2026-11-01,Amazon S3,s3-raw-event-telemetry-logs,,304.71,USD,,True
+cost-2026-11-01-AWS_Data_Transfer,acc-1,2026-11-01,AWS Data Transfer,,,109.77,USD,,True
+cost-2026-11-01-Amazon_EBS,acc-1,2026-11-01,Amazon EBS,vol-0f4b38cd991a021,,79.83,USD,,True
+cost-2026-11-02-Amazon_EC2,acc-1,2026-11-02,Amazon EC2,i-08a9f4c32e5b7a110,,620.93,USD,,True
+cost-2026-11-02-Amazon_RDS,acc-1,2026-11-02,Amazon RDS,db-staging-aurora-writer,,324.58,USD,,True
+cost-2026-11-02-Amazon_S3,acc-1,2026-11-02,Amazon S3,s3-raw-event-telemetry-logs,,377.57,USD,,True
+cost-2026-11-02-AWS_Data_Transfer,acc-1,2026-11-02,AWS Data Transfer,,,1135.23,USD,,True
+cost-2026-11-02-Amazon_EBS,acc-1,2026-11-02,Amazon EBS,vol-0f4b38cd991a021,,112.9,USD,,True
+cost-2026-11-03-Amazon_EC2,acc-1,2026-11-03,Amazon EC2,i-08a9f4c32e5b7a110,,621.98,USD,,True
+cost-2026-11-03-Amazon_RDS,acc-1,2026-11-03,Amazon RDS,db-staging-aurora-writer,,325.13,USD,,True
+cost-2026-11-03-Amazon_S3,acc-1,2026-11-03,Amazon S3,s3-raw-event-telemetry-logs,,392.9,USD,,True
+cost-2026-11-03-AWS_Data_Transfer,acc-1,2026-11-03,AWS Data Transfer,,,155.5,USD,,True
+cost-2026-11-03-Amazon_EBS,acc-1,2026-11-03,Amazon EBS,vol-0f4b38cd991a021,,113.09,USD,,True
+cost-2026-11-04-Amazon_EC2,acc-1,2026-11-04,Amazon EC2,i-08a9f4c32e5b7a110,,623.04,USD,,True
+cost-2026-11-04-Amazon_RDS,acc-1,2026-11-04,Amazon RDS,db-staging-aurora-writer,,325.68,USD,,True
+cost-2026-11-04-Amazon_S3,acc-1,2026-11-04,Amazon S3,s3-raw-event-telemetry-logs,,408.24,USD,,True
+cost-2026-11-04-AWS_Data_Transfer,acc-1,2026-11-04,AWS Data Transfer,,,155.76,USD,,True
+cost-2026-11-04-Amazon_EBS,acc-1,2026-11-04,Amazon EBS,vol-0f4b38cd991a021,,113.28,USD,,True

@@ -1,0 +1,80 @@
+'use client';
+
+import React from 'react';
+import { CheckCircle2, Clock, AlertCircle, Circle } from 'lucide-react';
+import { RemediationLog } from '@/types';
+
+interface ExecutionStepperProps {
+  log?: RemediationLog | null;
+  isApproved?: boolean;
+}
+
+export default function ExecutionStepper({ log, isApproved = false }: ExecutionStepperProps) {
+  const isCompleted = log?.status === 'SUCCESS';
+  const isFailed = log?.status === 'FAILED';
+  const isRolledBack = log?.status === 'ROLLED_BACK';
+
+  const steps = [
+    {
+      title: '1. Approval & Policy Binding',
+      detail: isApproved || log ? 'Verified approval bound to exact resource configuration' : 'Pending human sign-off',
+      state: isApproved || log ? 'DONE' : 'PENDING',
+    },
+    {
+      title: '2. SafetyGuard Preflight',
+      detail: log ? `Dry-Run=${log.isDryRun ? 'True' : 'False'} · Pre-checks passed` : 'Revalidates resource state & risk gate',
+      state: log ? 'DONE' : isApproved ? 'ACTIVE' : 'PENDING',
+    },
+    {
+      title: '3. Cloud Remediation Dispatch',
+      detail: log ? `Executed ${log.actionType} (${log.durationMs}ms)` : 'Awaiting Boto3 / policy dispatch',
+      state: isFailed ? 'FAILED' : isCompleted || isRolledBack ? 'DONE' : 'PENDING',
+    },
+    {
+      title: '4. Post-Execution Verification',
+      detail: log?.validationCheckPassed
+        ? 'Counterfactual savings baseline tracking active'
+        : isRolledBack
+        ? 'Action safely rolled back'
+        : 'Pending execution confirmation',
+      state: isRolledBack ? 'DONE' : log?.validationCheckPassed ? 'DONE' : isFailed ? 'FAILED' : 'PENDING',
+    },
+  ];
+
+  return (
+    <div className="ic-card p-5 space-y-4">
+      <div className="border-b border-[#E2E8F0] pb-2.5 flex items-center justify-between">
+        <h3 className="text-sm font-semibold text-[#172033]">Remediation Execution Stepper</h3>
+        <span className="text-[11px] font-mono text-[#64748B]">
+          {log ? `HTTP ${log.boto3ResponseCode ?? 200}` : 'STANDBY'}
+        </span>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
+        {steps.map((s) => (
+          <div
+            key={s.title}
+            className={`p-3 rounded-lg border text-xs space-y-1 ${
+              s.state === 'DONE'
+                ? 'bg-emerald-50/50 border-emerald-200'
+                : s.state === 'FAILED'
+                ? 'bg-red-50/50 border-red-200'
+                : s.state === 'ACTIVE'
+                ? 'bg-blue-50/50 border-blue-200'
+                : 'bg-[#F8FAFC] border-[#E2E8F0]'
+            }`}
+          >
+            <div className="flex items-center gap-1.5 font-semibold text-[#172033]">
+              {s.state === 'DONE' && <CheckCircle2 className="w-3.5 h-3.5 text-[#16A34A] shrink-0" />}
+              {s.state === 'ACTIVE' && <Clock className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />}
+              {s.state === 'FAILED' && <AlertCircle className="w-3.5 h-3.5 text-[#DC2626] shrink-0" />}
+              {s.state === 'PENDING' && <Circle className="w-3.5 h-3.5 text-[#94A3B8] shrink-0" />}
+              <span>{s.title}</span>
+            </div>
+            <p className="text-[11px] text-[#64748B] leading-snug">{s.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
