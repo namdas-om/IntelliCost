@@ -98,15 +98,15 @@ export default function AnalyticsPage() {
         title="Cost Explorer"
         subtitle="Granular expenditure breakdown across providers, accounts, services, regions, and budget targets."
       >
-        <div className="flex items-center bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg p-0.5 text-xs">
+        <div className="flex items-center bg-[#F7F8FA] border border-[#E4E7EC] rounded-lg p-0.5 text-xs">
           {(['DAILY', 'MONTHLY'] as const).map((g) => (
             <button
               key={g}
               onClick={() => setGranularity(g)}
               className={`px-2.5 py-1 rounded-md font-medium transition-colors cursor-pointer ${
                 granularity === g
-                  ? 'bg-white text-[#2563EB] shadow-xs font-semibold border border-[#E2E8F0]'
-                  : 'text-[#64748B] hover:text-[#172033]'
+                  ? 'bg-white text-[#3157A4] shadow-xs font-semibold border border-[#E4E7EC]'
+                  : 'text-[#667085] hover:text-[#202938]'
               }`}
             >
               {g === 'DAILY' ? 'Daily' : 'Monthly'}
@@ -146,12 +146,12 @@ export default function AnalyticsPage() {
         {/* Regional Breakdown + Budget vs Actual */}
         <div className="ic-card p-5 flex flex-col justify-between space-y-5">
           <div>
-            <div className="border-b border-[#E2E8F0] pb-3">
-              <h3 className="text-sm font-semibold text-[#172033] flex items-center gap-2">
-                <Globe className="w-4 h-4 text-[#2563EB]" />
+            <div className="border-b border-[#E4E7EC] pb-3">
+              <h3 className="text-sm font-semibold text-[#202938] flex items-center gap-2">
+                <Globe className="w-4 h-4 text-[#3157A4]" />
                 Cost by Region
               </h3>
-              <p className="text-xs text-[#64748B] mt-0.5">
+              <p className="text-xs text-[#667085] mt-0.5">
                 Regional concentration across active cloud availability zones
               </p>
             </div>
@@ -160,15 +160,15 @@ export default function AnalyticsPage() {
               {regionSpend.map((r) => (
                 <div key={r.region} className="space-y-1.5 text-xs">
                   <div className="flex items-center justify-between">
-                    <span className="font-medium text-[#172033]">{r.region}</span>
+                    <span className="font-medium text-[#202938]">{r.region}</span>
                     <div className="flex items-center gap-3 tabular-nums">
-                      <span className="font-semibold text-[#172033]">{formatCurrency(r.cost)}</span>
-                      <span className="text-[#64748B] w-10 text-right">{r.percentage}%</span>
+                      <span className="font-semibold text-[#202938]">{formatCurrency(r.cost)}</span>
+                      <span className="text-[#667085] w-10 text-right">{r.percentage}%</span>
                     </div>
                   </div>
                   <div className="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-[#2563EB]"
+                      className="h-full rounded-full bg-[#3157A4]"
                       style={{ width: `${r.percentage}%` }}
                     />
                   </div>
@@ -177,9 +177,9 @@ export default function AnalyticsPage() {
             </div>
           </div>
 
-          <div className="p-4 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] space-y-2.5">
+          <div className="p-4 rounded-lg bg-[#F7F8FA] border border-[#E4E7EC] space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#172033]">Budget vs. Actual (30D)</span>
+              <span className="text-xs font-semibold text-[#202938]">Budget vs. Actual (30D)</span>
               <StatusBadge
                 label={budgetInfo.status || 'ON_TRACK'}
                 tone={
@@ -192,21 +192,21 @@ export default function AnalyticsPage() {
               />
             </div>
             <div className="flex items-baseline justify-between text-xs tabular-nums">
-              <span className="text-[#64748B]">
-                Actual: <strong className="text-[#172033]">{formatCurrency(budgetInfo.current_30d_spend_usd)}</strong>
+              <span className="text-[#667085]">
+                Actual: <strong className="text-[#202938]">{formatCurrency(budgetInfo.current_30d_spend_usd)}</strong>
               </span>
-              <span className="text-[#64748B]">
-                Budget: <strong className="text-[#172033]">{formatCurrency(budgetInfo.monthly_budget_usd)}</strong> ({budgetInfo.utilization_percentage}%)
+              <span className="text-[#667085]">
+                Budget: <strong className="text-[#202938]">{formatCurrency(budgetInfo.monthly_budget_usd)}</strong> ({budgetInfo.utilization_percentage}%)
               </span>
             </div>
             <div className="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
               <div
                 className={`h-full rounded-full ${
                   budgetInfo.utilization_percentage > 100
-                    ? 'bg-[#DC2626]'
+                    ? 'bg-[#D04444]'
                     : budgetInfo.utilization_percentage >= 85
-                      ? 'bg-[#D97706]'
-                      : 'bg-[#16A34A]'
+                      ? 'bg-[#D99A24]'
+                      : 'bg-[#16845B]'
                 }`}
                 style={{ width: `${Math.min(100, budgetInfo.utilization_percentage)}%` }}
               />
@@ -217,37 +217,37 @@ export default function AnalyticsPage() {
 
       {/* Cost by Account & Provider */}
       <div className="ic-card overflow-hidden">
-        <div className="p-5 border-b border-[#E2E8F0] flex items-center justify-between">
+        <div className="p-5 border-b border-[#E4E7EC] flex items-center justify-between">
           <div>
-            <h3 className="text-sm font-semibold text-[#172033] flex items-center gap-2">
-              <Layers className="w-4 h-4 text-[#2563EB]" />
+            <h3 className="text-sm font-semibold text-[#202938] flex items-center gap-2">
+              <Layers className="w-4 h-4 text-[#3157A4]" />
               Cost by Cloud Account
             </h3>
-            <p className="text-xs text-[#64748B] mt-0.5">
+            <p className="text-xs text-[#667085] mt-0.5">
               Account-level expenditure rollup across connected provider environments
             </p>
           </div>
-          <span className="text-xs text-[#64748B] inline-flex items-center gap-1.5">
-            <Cloud className="w-3.5 h-3.5 text-[#2563EB]" />
+          <span className="text-xs text-[#667085] inline-flex items-center gap-1.5">
+            <Cloud className="w-3.5 h-3.5 text-[#3157A4]" />
             Provider: AWS
           </span>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs text-[#172033]">
-            <thead className="bg-[#F8FAFC] text-[11px] font-medium text-[#64748B] border-b border-[#E2E8F0]">
+          <table className="w-full text-left text-xs text-[#202938]">
+            <thead className="bg-[#F7F8FA] text-[11px] font-medium text-[#667085] border-b border-[#E4E7EC]">
               <tr>
                 <th className="py-3 px-5">Account Name</th>
                 <th className="py-3 px-5">Provider</th>
                 <th className="py-3 px-5 text-right">Current 30D Spend</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E2E8F0]">
+            <tbody className="divide-y divide-[#E4E7EC]">
               {accountSpend.map((a) => (
                 <tr key={a.id} className="hover:bg-slate-50">
-                  <td className="py-3.5 px-5 font-medium text-[#172033]">{a.name}</td>
-                  <td className="py-3.5 px-5 text-[#64748B]">AWS</td>
-                  <td className="py-3.5 px-5 text-right font-semibold tabular-nums text-[#172033]">
+                  <td className="py-3.5 px-5 font-medium text-[#202938]">{a.name}</td>
+                  <td className="py-3.5 px-5 text-[#667085]">AWS</td>
+                  <td className="py-3.5 px-5 text-right font-semibold tabular-nums text-[#202938]">
                     {formatCurrency(a.spend)}
                   </td>
                 </tr>

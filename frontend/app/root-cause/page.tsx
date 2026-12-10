@@ -41,9 +41,9 @@ function RootCauseContent() {
   if (!isFinOpsEngineer) {
     return (
       <div className="ic-card p-10 text-center space-y-3 max-w-lg mx-auto mt-10">
-        <Lock className="w-8 h-8 text-[#64748B] mx-auto" />
-        <h2 className="text-base font-semibold text-[#172033]">FinOps Engineer Access Required</h2>
-        <p className="text-xs text-[#64748B]">
+        <Lock className="w-8 h-8 text-[#667085] mx-auto" />
+        <h2 className="text-base font-semibold text-[#202938]">FinOps Engineer Access Required</h2>
+        <p className="text-xs text-[#667085]">
           Root cause attribution, SHAP telemetry analysis, and CloudTrail diagnostics are restricted to the FinOps Engineer Portal.
         </p>
         <div className="pt-2 flex justify-center gap-2">
@@ -62,13 +62,13 @@ function RootCauseContent() {
         title="AI Diagnosis"
         subtitle="Structured root cause diagnostics separating verified telemetry observations from AI-generated hypotheses."
       >
-        <div className="flex items-center gap-2 bg-white border border-[#E2E8F0] rounded-lg px-3 h-9 text-xs">
-          <Sparkles className="w-3.5 h-3.5 text-[#2563EB]" />
-          <span className="text-[#64748B]">Anomaly:</span>
+        <div className="flex items-center gap-2 bg-white border border-[#E4E7EC] rounded-lg px-3 h-9 text-xs">
+          <Sparkles className="w-3.5 h-3.5 text-[#3157A4]" />
+          <span className="text-[#667085]">Anomaly:</span>
           <select
             value={selectedAnomalyId}
             onChange={(e) => setSelectedAnomalyId(e.target.value)}
-            className="bg-transparent text-[#172033] font-medium focus:outline-none cursor-pointer"
+            className="bg-transparent text-[#202938] font-medium focus:outline-none cursor-pointer"
           >
             {anomalies.map((a) => (
               <option key={a.id} value={a.id}>
@@ -81,13 +81,13 @@ function RootCauseContent() {
 
       {isLoading ? (
         <div className="ic-card p-12 text-center space-y-3">
-          <RefreshCw className="w-6 h-6 text-[#2563EB] animate-spin mx-auto" />
-          <p className="text-xs text-[#64748B]">Correlating CloudWatch metrics, CloudTrail events, and SHAP weights...</p>
+          <RefreshCw className="w-6 h-6 text-[#3157A4] animate-spin mx-auto" />
+          <p className="text-xs text-[#667085]">Correlating CloudWatch metrics, CloudTrail events, and SHAP weights...</p>
         </div>
       ) : rcaResult ? (
         <RcaView rca={rcaResult} financialImpactUsd={activeAnomaly?.deviationAbsolute || 0} />
       ) : (
-        <div className="ic-card p-8 text-center text-[#64748B] text-xs">
+        <div className="ic-card p-8 text-center text-[#667085] text-xs">
           No diagnostic results available for this anomaly.
         </div>
       )}
@@ -97,7 +97,7 @@ function RootCauseContent() {
 
 export default function RootCausePage() {
   return (
-    <Suspense fallback={<div className="p-8 text-[#64748B] text-xs">Loading AI Diagnosis...</div>}>
+    <Suspense fallback={<div className="p-8 text-[#667085] text-xs">Loading AI Diagnosis...</div>}>
       <RootCauseContent />
     </Suspense>
   );

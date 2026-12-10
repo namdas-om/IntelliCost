@@ -124,7 +124,7 @@ export default function MonitoringPage() {
         />
       </div>
 
-      <div className="rounded-xl bg-white border border-slate-200 shadow-xs overflow-hidden">
+      <div className="rounded-lg bg-white border border-slate-200 shadow-xs overflow-hidden">
         <div className="p-4 border-b border-slate-100 flex items-center justify-between text-xs">
           <h2 className="font-semibold text-slate-900">Active Background Workers</h2>
           <span className="text-slate-500 font-mono text-[11px]">{daemons.length} daemons registered</span>

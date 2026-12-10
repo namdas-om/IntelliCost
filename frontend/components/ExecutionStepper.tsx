@@ -43,9 +43,9 @@ export default function ExecutionStepper({ log, isApproved = false }: ExecutionS
 
   return (
     <div className="ic-card p-5 space-y-4">
-      <div className="border-b border-[#E2E8F0] pb-2.5 flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-[#172033]">Remediation Execution Stepper</h3>
-        <span className="text-[11px] font-mono text-[#64748B]">
+      <div className="border-b border-[#E4E7EC] pb-2.5 flex items-center justify-between">
+        <h3 className="text-sm font-semibold text-[#202938]">Remediation Execution Stepper</h3>
+        <span className="text-[11px] font-mono text-[#667085]">
           {log ? `HTTP ${log.boto3ResponseCode ?? 200}` : 'STANDBY'}
         </span>
       </div>
@@ -61,17 +61,17 @@ export default function ExecutionStepper({ log, isApproved = false }: ExecutionS
                 ? 'bg-red-50/50 border-red-200'
                 : s.state === 'ACTIVE'
                 ? 'bg-blue-50/50 border-blue-200'
-                : 'bg-[#F8FAFC] border-[#E2E8F0]'
+                : 'bg-[#F7F8FA] border-[#E4E7EC]'
             }`}
           >
-            <div className="flex items-center gap-1.5 font-semibold text-[#172033]">
-              {s.state === 'DONE' && <CheckCircle2 className="w-3.5 h-3.5 text-[#16A34A] shrink-0" />}
-              {s.state === 'ACTIVE' && <Clock className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />}
-              {s.state === 'FAILED' && <AlertCircle className="w-3.5 h-3.5 text-[#DC2626] shrink-0" />}
-              {s.state === 'PENDING' && <Circle className="w-3.5 h-3.5 text-[#94A3B8] shrink-0" />}
+            <div className="flex items-center gap-1.5 font-semibold text-[#202938]">
+              {s.state === 'DONE' && <CheckCircle2 className="w-3.5 h-3.5 text-[#16845B] shrink-0" />}
+              {s.state === 'ACTIVE' && <Clock className="w-3.5 h-3.5 text-[#3157A4] shrink-0" />}
+              {s.state === 'FAILED' && <AlertCircle className="w-3.5 h-3.5 text-[#D04444] shrink-0" />}
+              {s.state === 'PENDING' && <Circle className="w-3.5 h-3.5 text-[#98A2B3] shrink-0" />}
               <span>{s.title}</span>
             </div>
-            <p className="text-[11px] text-[#64748B] leading-snug">{s.detail}</p>
+            <p className="text-[11px] text-[#667085] leading-snug">{s.detail}</p>
           </div>
         ))}
       </div>

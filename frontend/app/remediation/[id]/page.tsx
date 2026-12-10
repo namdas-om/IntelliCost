@@ -53,9 +53,9 @@ export default function RemediationDetailPage() {
   if (!isFinOpsEngineer) {
     return (
       <div className="ic-card p-10 text-center space-y-3 max-w-lg mx-auto mt-10">
-        <Lock className="w-8 h-8 text-[#64748B] mx-auto" />
-        <h2 className="text-base font-semibold text-[#172033]">FinOps Engineer Access Required</h2>
-        <p className="text-xs text-[#64748B]">
+        <Lock className="w-8 h-8 text-[#667085] mx-auto" />
+        <h2 className="text-base font-semibold text-[#202938]">FinOps Engineer Access Required</h2>
+        <p className="text-xs text-[#667085]">
           Remediation execution plans, SafetyGuard verification, and system overrides are restricted to FinOps Engineers.
         </p>
         <div className="pt-2 flex justify-center gap-2">
@@ -83,13 +83,13 @@ export default function RemediationDetailPage() {
   };
 
   if (loading) {
-    return <div className="p-8 text-xs text-[#64748B]">Loading remediation plan...</div>;
+    return <div className="p-8 text-xs text-[#667085]">Loading remediation plan...</div>;
   }
 
   if (!log && !approval) {
     return (
       <div className="ic-card p-8 text-center space-y-3">
-        <div className="text-sm font-semibold text-[#172033]">Remediation record not found ({targetId})</div>
+        <div className="text-sm font-semibold text-[#202938]">Remediation record not found ({targetId})</div>
         <Link href="/remediation" className="ic-btn-secondary inline-flex">
           <ArrowLeft className="w-3.5 h-3.5" />
           Back to Automation & Override
@@ -122,37 +122,37 @@ export default function RemediationDetailPage() {
 
       {log && (
         <div className="ic-card p-5 space-y-3 text-xs">
-          <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-2">
-            <span className="font-semibold text-[#172033]">Execution Output & Validation</span>
+          <div className="flex items-center justify-between border-b border-[#E4E7EC] pb-2">
+            <span className="font-semibold text-[#202938]">Execution Output & Validation</span>
             <StatusBadge
               label={log.status}
               tone={log.status === 'SUCCESS' ? 'success' : log.status === 'FAILED' ? 'critical' : 'warning'}
             />
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-[11px] text-[#64748B]">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-[11px] text-[#667085]">
             <div>
-              Executed By: <span className="font-semibold text-[#172033]">{log.executedBy}</span>
+              Executed By: <span className="font-semibold text-[#202938]">{log.executedBy}</span>
             </div>
             <div>
-              Mode: <span className="font-semibold text-[#172033]">{log.isDryRun ? 'Dry-Run' : 'Live AWS'}</span>
+              Mode: <span className="font-semibold text-[#202938]">{log.isDryRun ? 'Dry-Run' : 'Live AWS'}</span>
             </div>
             <div>
-              Duration: <span className="font-mono text-[#172033]">{log.durationMs}ms</span>
+              Duration: <span className="font-mono text-[#202938]">{log.durationMs}ms</span>
             </div>
             <div>
-              Timestamp: <span className="text-[#172033]">{formatDate(log.executedAt)}</span>
+              Timestamp: <span className="text-[#202938]">{formatDate(log.executedAt)}</span>
             </div>
           </div>
-          <pre className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] font-mono text-[11px] text-[#172033] whitespace-pre-wrap">
+          <pre className="p-3 rounded-lg bg-[#F7F8FA] border border-[#E4E7EC] font-mono text-[11px] text-[#202938] whitespace-pre-wrap">
             {log.executionDetails}
           </pre>
         </div>
       )}
 
       {approval && (
-        <div className="ic-card p-5 border-[#D97706]/35 space-y-3 text-xs">
-          <div className="flex items-center gap-2 font-semibold text-[#172033]">
-            <ShieldAlert className="w-4 h-4 text-[#D97706]" />
+        <div className="ic-card p-5 border-[#D99A24]/35 space-y-3 text-xs">
+          <div className="flex items-center gap-2 font-semibold text-[#202938]">
+            <ShieldAlert className="w-4 h-4 text-[#D99A24]" />
             Direct FinOps System Override for {approval.id}
           </div>
           <div className="flex flex-col sm:flex-row gap-3">
@@ -166,7 +166,7 @@ export default function RemediationDetailPage() {
             <button
               onClick={handleForceOverride}
               disabled={overrideReason.trim().length < 5}
-              className="ic-btn-primary bg-[#D97706] hover:bg-[#B45309] disabled:opacity-50"
+              className="ic-btn-primary bg-[#D99A24] hover:bg-[#B45309] disabled:opacity-50"
             >
               Execute Audited Override
             </button>

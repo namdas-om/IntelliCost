@@ -27,8 +27,8 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-6 bg-[#F8FAFC]">
-      <div className="w-full max-w-md rounded-2xl bg-white border border-slate-200 p-8 shadow-lg space-y-6">
+    <div className="min-h-screen flex items-center justify-center p-6 bg-[#F7F8FA]">
+      <div className="w-full max-w-md rounded-lg bg-white border border-slate-200 p-8 shadow-lg space-y-6">
         <div className="text-center space-y-2">
           <Link href="/" className="inline-flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center text-white shadow-xs">

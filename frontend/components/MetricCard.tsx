@@ -25,7 +25,7 @@ export default function MetricCard({
   subtext,
   icon: Icon,
   badge,
-  badgeColor = 'bg-slate-100 text-[#64748B] border border-[#E2E8F0]',
+  badgeColor = 'bg-[#F2F4F7] text-[#667085] border border-[#E4E7EC]',
   tooltip,
 }: MetricCardProps) {
   const isUp = change !== undefined && change > 0;
@@ -35,40 +35,36 @@ export default function MetricCard({
   const isGoodChange = isPositiveGood ? isUp : isDown;
   const isBadChange = isPositiveGood ? isDown : isUp;
 
-  const changePillStyle = isNeutral
-    ? 'bg-slate-100 text-[#64748B] border-[#E2E8F0]'
+  const changeStyle = isNeutral
+    ? 'text-[#667085]'
     : isGoodChange
-      ? 'bg-emerald-50 text-[#16A34A] border-emerald-200'
+      ? 'text-[#16845B]'
       : isBadChange
-        ? 'bg-red-50 text-[#DC2626] border-red-200'
-        : 'bg-slate-100 text-[#64748B] border-[#E2E8F0]';
+        ? 'text-[#D04444]'
+        : 'text-[#667085]';
 
   return (
-    <div className="ic-card p-5 flex flex-col justify-between h-full hover:border-[#CBD5E1] transition-colors">
+    <div className="ic-card p-4 flex flex-col justify-between h-full hover:border-[#D0D5DD] transition-colors">
       <div>
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-medium text-[#64748B] flex items-center gap-1.5">
+          <span className="text-[12px] font-medium text-[#667085] flex items-center gap-1.5">
             <span>{title}</span>
             {tooltip && (
-              <span title={tooltip} className="text-[#94A3B8] hover:text-[#64748B] cursor-help">
+              <span title={tooltip} className="text-[#98A2B3] hover:text-[#667085] cursor-help">
                 <Info className="w-3.5 h-3.5" />
               </span>
             )}
           </span>
-          {Icon && (
-            <div className="p-2 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#64748B]">
-              <Icon className="w-4 h-4" />
-            </div>
-          )}
+          {Icon && <Icon className="w-4 h-4 text-[#667085] shrink-0" />}
         </div>
 
-        <div className="mt-3 flex items-baseline justify-between gap-2">
-          <div className="text-2xl font-semibold tracking-tight text-[#172033] tabular-nums">
+        <div className="mt-2.5 flex items-baseline justify-between gap-2">
+          <div className="text-[24px] font-semibold tracking-tight text-[#202938] tabular-nums leading-tight">
             {value}
           </div>
 
           {badge && (
-            <span className={`text-[11px] font-medium px-2 py-0.5 rounded-md ${badgeColor}`}>
+            <span className={`text-[11px] font-medium px-2 py-0.5 rounded-[5px] ${badgeColor}`}>
               {badge}
             </span>
           )}
@@ -76,19 +72,19 @@ export default function MetricCard({
       </div>
 
       {(change !== undefined || subtext) && (
-        <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-[#64748B]">
+        <div className="mt-3 pt-2.5 border-t border-[#E4E7EC]/70 flex items-center justify-between text-[12px] text-[#667085]">
           {change !== undefined ? (
-            <div className="flex items-center gap-1.5 font-medium">
-              <span className={`inline-flex items-center text-[11px] font-semibold px-1.5 py-0.5 rounded border tabular-nums ${changePillStyle}`}>
-                {isUp && <ArrowUpRight className="w-3 h-3 mr-0.5" />}
-                {isDown && <ArrowDownRight className="w-3 h-3 mr-0.5" />}
-                {isNeutral && <Minus className="w-3 h-3 mr-0.5" />}
+            <div className="flex items-center gap-1.5">
+              <span className={`inline-flex items-center font-medium tabular-nums ${changeStyle}`}>
+                {isUp && <ArrowUpRight className="w-3.5 h-3.5 mr-0.5" />}
+                {isDown && <ArrowDownRight className="w-3.5 h-3.5 mr-0.5" />}
+                {isNeutral && <Minus className="w-3.5 h-3.5 mr-0.5" />}
                 {Math.abs(change)}%
               </span>
-              <span className="text-[11px] text-[#64748B]">{changeLabel}</span>
+              <span className="text-[#667085]">{changeLabel}</span>
             </div>
           ) : (
-            <span className="text-[11px] text-[#64748B] truncate">{subtext}</span>
+            <span className="text-[#667085] truncate">{subtext}</span>
           )}
         </div>
       )}

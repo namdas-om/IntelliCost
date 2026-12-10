@@ -47,115 +47,115 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-6 bg-[#F8FAFC]">
-      <div className="w-full max-w-lg rounded-2xl bg-white border border-[#E2E8F0] p-8 shadow-lg space-y-6">
-        <div className="text-center space-y-2">
-          <Link href="/" className="inline-flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-lg bg-[#2563EB] flex items-center justify-center text-white">
-              <Cloud className="w-5 h-5" />
+    <div className="min-h-screen flex items-center justify-center p-6 bg-[#F7F8FA]">
+      <div className="w-full max-w-md rounded-lg bg-white border border-[#E4E7EC] p-7 shadow-sm space-y-5">
+        <div className="text-center space-y-1.5">
+          <Link href="/" className="inline-flex items-center gap-2">
+            <div className="w-8 h-8 rounded-[6px] bg-[#3157A4] flex items-center justify-center text-white">
+              <Cloud className="w-4 h-4" />
             </div>
-            <span className="text-xl font-bold text-[#172033] tracking-tight">IntelliCost</span>
+            <span className="text-lg font-semibold text-[#202938] tracking-tight">IntelliCost</span>
           </Link>
-          <h1 className="text-lg font-semibold text-[#172033] pt-1">
-            Sign In to Enterprise FinOps Portal
+          <h1 className="text-base font-semibold text-[#202938] pt-1">
+            Sign in to workspace
           </h1>
-          <p className="text-xs text-[#64748B]">
-            Choose your workspace role to access executive cost reduction or FinOps engineering automation.
+          <p className="text-xs text-[#667085]">
+            Select your access role for VIT cost reporting or FinOps operations.
           </p>
         </div>
 
-        {/* Dual Role Switcher: Company Login vs FinOps Engineer Login */}
-        <div className="grid grid-cols-2 gap-3">
+        {/* Dual Role Selector */}
+        <div className="grid grid-cols-2 gap-2.5">
           <button
             type="button"
             onClick={() => handleSelectPortal('COMPANY')}
-            className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
+            className={`p-3 rounded-lg border text-left transition-colors cursor-pointer ${
               loginType === 'COMPANY'
-                ? 'border-[#2563EB] bg-blue-50/60 ring-1 ring-[#2563EB]'
-                : 'border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#CBD5E1]'
+                ? 'border-[#3157A4] bg-[#F0F4FB]'
+                : 'border-[#E4E7EC] bg-[#F7F8FA] hover:border-[#D0D5DD]'
             }`}
           >
             <div className="flex items-center justify-between">
-              <Building2 className={`w-4 h-4 ${loginType === 'COMPANY' ? 'text-[#2563EB]' : 'text-[#64748B]'}`} />
-              {loginType === 'COMPANY' && <CheckCircle2 className="w-3.5 h-3.5 text-[#2563EB]" />}
+              <Building2 className={`w-4 h-4 ${loginType === 'COMPANY' ? 'text-[#3157A4]' : 'text-[#667085]'}`} />
+              {loginType === 'COMPANY' && <CheckCircle2 className="w-3.5 h-3.5 text-[#3157A4]" />}
             </div>
-            <div className="text-xs font-semibold text-[#172033] mt-2">VIT — Company Login</div>
-            <div className="text-[11px] text-[#64748B] mt-0.5 leading-snug">
-              Cost reduction, verified savings & executive spend reports
+            <div className="text-xs font-semibold text-[#202938] mt-2">VIT — Company Login</div>
+            <div className="text-[11px] text-[#667085] mt-0.5 leading-snug">
+              Spend overview & verified cost reductions
             </div>
           </button>
 
           <button
             type="button"
             onClick={() => handleSelectPortal('FINOPS')}
-            className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
+            className={`p-3 rounded-lg border text-left transition-colors cursor-pointer ${
               loginType === 'FINOPS'
-                ? 'border-[#2563EB] bg-blue-50/60 ring-1 ring-[#2563EB]'
-                : 'border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#CBD5E1]'
+                ? 'border-[#3157A4] bg-[#F0F4FB]'
+                : 'border-[#E4E7EC] bg-[#F7F8FA] hover:border-[#D0D5DD]'
             }`}
           >
             <div className="flex items-center justify-between">
-              <Cpu className={`w-4 h-4 ${loginType === 'FINOPS' ? 'text-[#2563EB]' : 'text-[#64748B]'}`} />
-              {loginType === 'FINOPS' && <CheckCircle2 className="w-3.5 h-3.5 text-[#2563EB]" />}
+              <Cpu className={`w-4 h-4 ${loginType === 'FINOPS' ? 'text-[#3157A4]' : 'text-[#667085]'}`} />
+              {loginType === 'FINOPS' && <CheckCircle2 className="w-3.5 h-3.5 text-[#3157A4]" />}
             </div>
-            <div className="text-xs font-semibold text-[#172033] mt-2">FinOps Engineer Login</div>
-            <div className="text-[11px] text-[#64748B] mt-0.5 leading-snug">
-              AI root cause diagnostics, automation & system overrides
+            <div className="text-xs font-semibold text-[#202938] mt-2">FinOps Engineer</div>
+            <div className="text-[11px] text-[#667085] mt-0.5 leading-snug">
+              Root cause, automation & system overrides
             </div>
           </button>
         </div>
 
-        {/* Role Scope Banner */}
-        <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[11px] text-[#64748B] flex items-start gap-2">
+        {/* Role Scope Note */}
+        <div className="p-3 rounded-[6px] bg-[#F7F8FA] border border-[#E4E7EC] text-[11px] text-[#667085] flex items-start gap-2">
           {loginType === 'COMPANY' ? (
             <>
-              <Building2 className="w-4 h-4 text-[#2563EB] shrink-0 mt-0.5" />
+              <Building2 className="w-4 h-4 text-[#3157A4] shrink-0 mt-0.5" />
               <span>
-                <strong className="text-[#172033]">VIT Company Portal:</strong> Displays cloud expenditure, cost reduction opportunities, realized savings, and audit reports. Infrastructure automation & overrides remain locked.
+                <strong className="text-[#202938]">VIT Company Portal:</strong> Read-only access to cloud spend, realized reductions, and downloadable reports.
               </span>
             </>
           ) : (
             <>
-              <ShieldAlert className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" />
+              <ShieldAlert className="w-4 h-4 text-[#D99A24] shrink-0 mt-0.5" />
               <span>
-                <strong className="text-[#172033]">FinOps Engineer Console (Om Namdas · VIT):</strong> Unlocks SHAP root cause analysis, ML anomaly evaluation, automated Boto3 remediation, and manual system overrides.
+                <strong className="text-[#202938]">FinOps Console (Om Namdas · VIT):</strong> Full access to anomaly diagnostics, remediation approvals, and manual overrides.
               </span>
             </>
           )}
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-[#172033]">Corporate Email</label>
+        <form onSubmit={handleSubmit} className="space-y-3.5">
+          <div className="space-y-1">
+            <label className="text-xs font-medium text-[#202938]">Email</label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-[#94A3B8] absolute left-3 top-2.5" />
+              <Mail className="w-3.5 h-3.5 text-[#98A2B3] absolute left-3 top-2.5" />
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@company.com"
-                className="ic-input w-full pl-9 pr-4"
+                className="ic-input w-full pl-9 pr-3"
               />
             </div>
           </div>
 
-          <div className="space-y-1.5">
+          <div className="space-y-1">
             <div className="flex justify-between items-center text-xs">
-              <label className="font-semibold text-[#172033]">Password</label>
-              <Link href="/auth/login" className="text-[#2563EB] hover:underline text-[11px]">
+              <label className="font-medium text-[#202938]">Password</label>
+              <Link href="/auth/login" className="text-[#3157A4] hover:underline text-[11px]">
                 Forgot password?
               </Link>
             </div>
             <div className="relative">
-              <Lock className="w-4 h-4 text-[#94A3B8] absolute left-3 top-2.5" />
+              <Lock className="w-3.5 h-3.5 text-[#98A2B3] absolute left-3 top-2.5" />
               <input
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="ic-input w-full pl-9 pr-4"
+                className="ic-input w-full pl-9 pr-3"
               />
             </div>
           </div>
@@ -163,28 +163,28 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={isLoading}
-            className="ic-btn-primary w-full h-10"
+            className="ic-btn-primary w-full h-9"
           >
             <span>
               {isLoading
-                ? 'Authenticating...'
+                ? 'Signing in...'
                 : loginType === 'COMPANY'
-                  ? 'Sign In to Company Cost Reduction Portal'
+                  ? 'Sign In to VIT Company View'
                   : 'Sign In as FinOps Engineer (Om Namdas)'}
             </span>
-            <ArrowRight className="w-4 h-4" />
+            <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </form>
 
-        <div className="text-center text-xs text-[#64748B] flex items-center justify-center gap-3">
+        <div className="text-center text-xs text-[#667085] flex items-center justify-center gap-3 pt-1">
           <span>
             New organization?{' '}
-            <Link href="/auth/register" className="text-[#2563EB] font-semibold hover:underline">
-              Register Account
+            <Link href="/auth/register" className="text-[#3157A4] font-medium hover:underline">
+              Register
             </Link>
           </span>
-          <span className="text-[#CBD5E1]">·</span>
-          <Link href="/" className="text-[#64748B] hover:text-[#172033] hover:underline">
+          <span className="text-[#D0D5DD]">·</span>
+          <Link href="/" className="text-[#667085] hover:text-[#202938] hover:underline">
             Home Page
           </Link>
         </div>

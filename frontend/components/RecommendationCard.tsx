@@ -74,7 +74,7 @@ export default function RecommendationCard({ rec, onInitiateApproval }: Recommen
   };
 
   return (
-    <div className="rounded-xl bg-white border border-slate-200 p-5 shadow-xs flex flex-col justify-between hover:border-slate-300 transition-colors">
+    <div className="rounded-lg bg-white border border-slate-200 p-5 shadow-xs flex flex-col justify-between hover:border-slate-300 transition-colors">
       <div>
         <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
           <div className="flex items-center gap-2">

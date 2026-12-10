@@ -85,7 +85,7 @@ export default function AnomaliesPage() {
       {/* Filter Toolbar */}
       <div className="ic-card p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
         <div className="relative w-full sm:w-80">
-          <Search className="w-4 h-4 text-[#94A3B8] absolute left-3 top-2.5" />
+          <Search className="w-4 h-4 text-[#98A2B3] absolute left-3 top-2.5" />
           <input
             type="text"
             value={searchQuery}
@@ -143,31 +143,31 @@ export default function AnomaliesPage() {
                 label={selectedAnomaly.severity}
                 tone={selectedAnomaly.severity === 'CRITICAL' ? 'critical' : selectedAnomaly.severity === 'HIGH' ? 'warning' : 'info'}
               />
-              <span className="text-[#64748B]">{formatDate(selectedAnomaly.detectedAt)}</span>
+              <span className="text-[#667085]">{formatDate(selectedAnomaly.detectedAt)}</span>
             </div>
 
-            <div className="p-4 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] space-y-2">
-              <div className="font-semibold text-[#172033]">Observed Anomaly Summary</div>
-              <p className="text-[#64748B] leading-relaxed">{selectedAnomaly.summary}</p>
+            <div className="p-4 rounded-lg bg-[#F7F8FA] border border-[#E4E7EC] space-y-2">
+              <div className="font-semibold text-[#202938]">Observed Anomaly Summary</div>
+              <p className="text-[#667085] leading-relaxed">{selectedAnomaly.summary}</p>
             </div>
 
             {/* Expected vs Actual Spending */}
             <div className="grid grid-cols-3 gap-3">
-              <div className="p-3 rounded-lg border border-[#E2E8F0]">
-                <div className="text-[11px] text-[#64748B]">Expected Cost</div>
-                <div className="text-sm font-semibold text-[#172033] tabular-nums mt-1">
+              <div className="p-3 rounded-lg border border-[#E4E7EC]">
+                <div className="text-[11px] text-[#667085]">Expected Cost</div>
+                <div className="text-sm font-semibold text-[#202938] tabular-nums mt-1">
                   {formatCurrency(selectedAnomaly.expectedCost)}
                 </div>
               </div>
-              <div className="p-3 rounded-lg border border-[#E2E8F0]">
-                <div className="text-[11px] text-[#64748B]">Actual Cost</div>
-                <div className="text-sm font-semibold text-[#DC2626] tabular-nums mt-1">
+              <div className="p-3 rounded-lg border border-[#E4E7EC]">
+                <div className="text-[11px] text-[#667085]">Actual Cost</div>
+                <div className="text-sm font-semibold text-[#D04444] tabular-nums mt-1">
                   {formatCurrency(selectedAnomaly.actualCost)}
                 </div>
               </div>
-              <div className="p-3 rounded-lg border border-[#E2E8F0]">
-                <div className="text-[11px] text-[#64748B]">Deviation</div>
-                <div className="text-sm font-semibold text-[#DC2626] tabular-nums mt-1">
+              <div className="p-3 rounded-lg border border-[#E4E7EC]">
+                <div className="text-[11px] text-[#667085]">Deviation</div>
+                <div className="text-sm font-semibold text-[#D04444] tabular-nums mt-1">
                   +{selectedAnomaly.deviationPercentage.toFixed(1)}%
                 </div>
               </div>
@@ -175,16 +175,16 @@ export default function AnomaliesPage() {
 
             {/* Detection Details */}
             <div className="space-y-2">
-              <div className="font-semibold text-[#172033]">Ensemble Model Trigger Scores</div>
-              <div className="p-3.5 rounded-lg border border-[#E2E8F0] space-y-2">
+              <div className="font-semibold text-[#202938]">Ensemble Model Trigger Scores</div>
+              <div className="p-3.5 rounded-lg border border-[#E4E7EC] space-y-2">
                 <div className="flex justify-between">
-                  <span className="text-[#64748B]">Composite Anomaly Score</span>
+                  <span className="text-[#667085]">Composite Anomaly Score</span>
                   <span className="font-semibold tabular-nums">{(selectedAnomaly.anomalyScore * 100).toFixed(1)}%</span>
                 </div>
                 {Object.entries(selectedAnomaly.modelsTriggered || {}).map(([model, score]) => (
                   <div key={model} className="flex justify-between text-[11px]">
-                    <span className="text-[#64748B] font-mono">{model}</span>
-                    <span className="font-mono font-medium text-[#172033]">{Number(score).toFixed(2)}</span>
+                    <span className="text-[#667085] font-mono">{model}</span>
+                    <span className="font-mono font-medium text-[#202938]">{Number(score).toFixed(2)}</span>
                   </div>
                 ))}
               </div>
@@ -192,7 +192,7 @@ export default function AnomaliesPage() {
 
             {/* Investigation Status Controls */}
             <div className="space-y-2">
-              <div className="font-semibold text-[#172033]">Investigation Status</div>
+              <div className="font-semibold text-[#202938]">Investigation Status</div>
               <div className="flex flex-wrap gap-2">
                 {['DETECTED', 'INVESTIGATING', 'RESOLVED', 'IGNORED'].map((st) => (
                   <button
@@ -200,8 +200,8 @@ export default function AnomaliesPage() {
                     onClick={() => handleUpdateStatus(selectedAnomaly.id, st)}
                     className={`px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer ${
                       selectedAnomaly.status === st
-                        ? 'bg-[#2563EB] text-white border-[#2563EB]'
-                        : 'bg-white text-[#64748B] border-[#E2E8F0] hover:text-[#172033]'
+                        ? 'bg-[#3157A4] text-white border-[#3157A4]'
+                        : 'bg-white text-[#667085] border-[#E4E7EC] hover:text-[#202938]'
                     }`}
                   >
                     {st}
@@ -210,7 +210,7 @@ export default function AnomaliesPage() {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[#E2E8F0] grid grid-cols-2 gap-2">
+            <div className="pt-4 border-t border-[#E4E7EC] grid grid-cols-2 gap-2">
               <Link
                 href={`/anomalies/${selectedAnomaly.id}`}
                 className="ic-btn-secondary w-full"

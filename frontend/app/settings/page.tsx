@@ -68,7 +68,7 @@ export default function SettingsPage() {
       </PageHeader>
 
       <form onSubmit={handleSave} className="space-y-6">
-        <div className="rounded-xl bg-white border border-slate-200 p-6 shadow-xs space-y-4">
+        <div className="rounded-lg bg-white border border-slate-200 p-6 shadow-xs space-y-4">
           <div className="border-b border-slate-100 pb-3">
             <h2 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
               <Cpu className="w-4 h-4 text-blue-600" />
@@ -154,7 +154,7 @@ export default function SettingsPage() {
           </div>
         </div>
 
-        <div className="rounded-xl bg-white border border-slate-200 p-6 shadow-xs space-y-4">
+        <div className="rounded-lg bg-white border border-slate-200 p-6 shadow-xs space-y-4">
           <div className="border-b border-slate-100 pb-3">
             <h2 className="text-sm font-semibold text-slate-900 flex items-center gap-2">
               <Bell className="w-4 h-4 text-blue-600" />

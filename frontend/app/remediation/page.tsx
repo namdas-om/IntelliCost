@@ -61,9 +61,9 @@ export default function RemediationPage() {
   if (!isFinOpsEngineer) {
     return (
       <div className="ic-card p-10 text-center space-y-3 max-w-lg mx-auto mt-10">
-        <Lock className="w-8 h-8 text-[#64748B] mx-auto" />
-        <h2 className="text-base font-semibold text-[#172033]">FinOps Engineer Privileges Required</h2>
-        <p className="text-xs text-[#64748B]">
+        <Lock className="w-8 h-8 text-[#667085] mx-auto" />
+        <h2 className="text-base font-semibold text-[#202938]">FinOps Engineer Privileges Required</h2>
+        <p className="text-xs text-[#667085]">
           Company Portal accounts focus on cost reduction and savings reporting. System automation and override controls require FinOps Engineer authentication.
         </p>
         <div className="pt-2 flex justify-center gap-2">
@@ -134,18 +134,18 @@ export default function RemediationPage() {
           disabled={isPipelineRunning}
           className="ic-btn-secondary"
         >
-          <Play className="w-3.5 h-3.5 text-[#2563EB]" />
+          <Play className="w-3.5 h-3.5 text-[#3157A4]" />
           <span>{isPipelineRunning ? 'Running Automation...' : 'Run Automation Pipeline'}</span>
         </button>
 
-        <div className="flex items-center gap-2 bg-white border border-[#E2E8F0] rounded-lg px-3 h-9 text-xs text-[#64748B]">
-          <ShieldCheck className="w-4 h-4 text-[#2563EB]" />
+        <div className="flex items-center gap-2 bg-white border border-[#E4E7EC] rounded-lg px-3 h-9 text-xs text-[#667085]">
+          <ShieldCheck className="w-4 h-4 text-[#3157A4]" />
           <span>
-            Mode: <strong className="text-[#172033]">{isDryRunGlobal ? 'Dry-Run Preflight' : 'Live AWS Armed'}</strong>
+            Mode: <strong className="text-[#202938]">{isDryRunGlobal ? 'Dry-Run Preflight' : 'Live AWS Armed'}</strong>
           </span>
           <button
             onClick={() => setIsDryRunGlobal(!isDryRunGlobal)}
-            className="text-xs underline text-[#2563EB] font-medium ml-1 cursor-pointer"
+            className="text-xs underline text-[#3157A4] font-medium ml-1 cursor-pointer"
           >
             Switch
           </button>
@@ -156,13 +156,13 @@ export default function RemediationPage() {
 
       {/* FinOps System Override Control Card */}
       <div className="ic-card p-5 space-y-4 border-amber-200 bg-amber-50/20">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E4E7EC] pb-3">
           <div>
-            <h2 className="text-sm font-semibold text-[#172033] flex items-center gap-2">
-              <ShieldAlert className="w-4 h-4 text-[#D97706]" />
+            <h2 className="text-sm font-semibold text-[#202938] flex items-center gap-2">
+              <ShieldAlert className="w-4 h-4 text-[#D99A24]" />
               FinOps Engineer System Override
             </h2>
-            <p className="text-xs text-[#64748B] mt-0.5">
+            <p className="text-xs text-[#667085] mt-0.5">
               Override automated ML/approval policy gates with a mandatory audit justification.
             </p>
           </div>
@@ -171,7 +171,7 @@ export default function RemediationPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-[#172033]">Target Action / Approval Request</label>
+            <label className="text-xs font-medium text-[#202938]">Target Action / Approval Request</label>
             <select
               value={overrideApprovalId}
               onChange={(e) => setOverrideApprovalId(e.target.value)}
@@ -186,7 +186,7 @@ export default function RemediationPage() {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-medium text-[#172033]">Mandatory Override Justification</label>
+            <label className="text-xs font-medium text-[#202938]">Mandatory Override Justification</label>
             <input
               type="text"
               value={overrideReason}
@@ -201,7 +201,7 @@ export default function RemediationPage() {
               type="button"
               disabled={!overrideApprovalId || overrideReason.trim().length < 5}
               onClick={() => setOverrideConfirmOpen(true)}
-              className="h-9 px-4 w-full rounded-lg bg-[#D97706] hover:bg-amber-700 text-white text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
+              className="h-9 px-4 w-full rounded-lg bg-[#D99A24] hover:bg-amber-700 text-white text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
             >
               Override & Execute ({isDryRunGlobal ? 'Dry-Run' : 'Live'})
             </button>
@@ -222,14 +222,14 @@ export default function RemediationPage() {
 
       {/* Execution Ledger */}
       <div className="ic-card overflow-hidden">
-        <div className="p-4 border-b border-[#E2E8F0] flex items-center justify-between text-xs">
-          <h2 className="font-semibold text-[#172033]">Remediation & Override Audit Ledger</h2>
-          <span className="text-[#64748B] tabular-nums">{logs.length} executions</span>
+        <div className="p-4 border-b border-[#E4E7EC] flex items-center justify-between text-xs">
+          <h2 className="font-semibold text-[#202938]">Remediation & Override Audit Ledger</h2>
+          <span className="text-[#667085] tabular-nums">{logs.length} executions</span>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs text-[#172033]">
-            <thead className="bg-[#F8FAFC] text-[11px] font-medium text-[#64748B] border-b border-[#E2E8F0]">
+          <table className="w-full text-left text-xs text-[#202938]">
+            <thead className="bg-[#F7F8FA] text-[11px] font-medium text-[#667085] border-b border-[#E4E7EC]">
               <tr>
                 <th className="py-3 px-5">Status</th>
                 <th className="py-3 px-5">Action & Resource</th>
@@ -240,7 +240,7 @@ export default function RemediationPage() {
                 <th className="py-3 px-5 text-right">Rollback</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E2E8F0]">
+            <tbody className="divide-y divide-[#E4E7EC]">
               {logs.map((item) => (
                 <tr
                   key={item.id}
@@ -260,8 +260,8 @@ export default function RemediationPage() {
                     />
                   </td>
                   <td className="py-3.5 px-5">
-                    <div className="font-mono font-semibold text-[#172033]">{item.actionType}</div>
-                    <div className="text-[11px] font-mono text-[#64748B]">{item.resourceId}</div>
+                    <div className="font-mono font-semibold text-[#202938]">{item.actionType}</div>
+                    <div className="text-[11px] font-mono text-[#667085]">{item.resourceId}</div>
                   </td>
                   <td className="py-3.5 px-5 whitespace-nowrap">
                     <StatusBadge
@@ -269,11 +269,11 @@ export default function RemediationPage() {
                       tone={item.isDryRun ? 'neutral' : 'info'}
                     />
                   </td>
-                  <td className="py-3.5 px-5 whitespace-nowrap font-medium text-[#172033]">{item.executedBy}</td>
-                  <td className="py-3.5 px-5 text-right font-mono text-[#64748B] tabular-nums whitespace-nowrap">
+                  <td className="py-3.5 px-5 whitespace-nowrap font-medium text-[#202938]">{item.executedBy}</td>
+                  <td className="py-3.5 px-5 text-right font-mono text-[#667085] tabular-nums whitespace-nowrap">
                     {item.durationMs}ms
                   </td>
-                  <td className="py-3.5 px-5 text-right text-[#64748B] text-[11px] whitespace-nowrap">
+                  <td className="py-3.5 px-5 text-right text-[#667085] text-[11px] whitespace-nowrap">
                     {formatDate(item.executedAt)}
                   </td>
                   <td className="py-3.5 px-5 text-right whitespace-nowrap">
@@ -314,15 +314,15 @@ export default function RemediationPage() {
       >
         {selectedLog && (
           <div className="space-y-4 text-xs">
-            <div className="p-4 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] space-y-2">
-              <div className="font-semibold text-[#172033] flex items-center gap-1.5">
-                <Terminal className="w-3.5 h-3.5 text-[#2563EB]" />
+            <div className="p-4 rounded-lg bg-[#F7F8FA] border border-[#E4E7EC] space-y-2">
+              <div className="font-semibold text-[#202938] flex items-center gap-1.5">
+                <Terminal className="w-3.5 h-3.5 text-[#3157A4]" />
                 Execution Summary
               </div>
-              <p className="text-[#64748B] leading-relaxed">{selectedLog.executionDetails}</p>
+              <p className="text-[#667085] leading-relaxed">{selectedLog.executionDetails}</p>
             </div>
 
-            <div className="p-4 rounded-lg border border-[#E2E8F0] font-mono text-[11px] text-[#172033] space-y-1.5">
+            <div className="p-4 rounded-lg border border-[#E4E7EC] font-mono text-[11px] text-[#202938] space-y-1.5">
               <div>Approval ID: {selectedLog.approvalId}</div>
               <div>HTTP Status: {selectedLog.boto3ResponseCode || 200}</div>
               <div>Validation Passed: {selectedLog.validationCheckPassed ? 'YES' : 'NO'}</div>

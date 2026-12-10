@@ -73,23 +73,23 @@ export default function SafetyGuardPanel({
 
   return (
     <div className="ic-card p-5 space-y-4">
-      <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
+      <div className="flex items-center justify-between border-b border-[#E4E7EC] pb-3">
         <div className="flex items-center gap-2">
           {blockedCount === 0 ? (
-            <ShieldCheck className="w-4 h-4 text-[#16A34A]" />
+            <ShieldCheck className="w-4 h-4 text-[#16845B]" />
           ) : (
-            <ShieldAlert className="w-4 h-4 text-[#DC2626]" />
+            <ShieldAlert className="w-4 h-4 text-[#D04444]" />
           )}
           <div>
-            <h3 className="text-sm font-semibold text-[#172033]">Pre-Execution SafetyGuard Checks</h3>
-            <p className="text-[11px] text-[#64748B]">
+            <h3 className="text-sm font-semibold text-[#202938]">Pre-Execution SafetyGuard Checks</h3>
+            <p className="text-[11px] text-[#667085]">
               Deterministic safety validation executed before cloud API mutation
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="text-xs font-mono font-semibold text-[#172033] tabular-nums">
+          <span className="text-xs font-mono font-semibold text-[#202938] tabular-nums">
             Safety {score}%
           </span>
           <StatusBadge
@@ -103,19 +103,19 @@ export default function SafetyGuardPanel({
         {checks.map((chk) => (
           <div
             key={chk.id}
-            className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] flex items-start gap-2.5 text-xs"
+            className="p-3 rounded-lg bg-[#F7F8FA] border border-[#E4E7EC] flex items-start gap-2.5 text-xs"
           >
             {chk.status === 'PASSED' ? (
-              <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 text-[#16845B] shrink-0 mt-0.5" />
             ) : chk.status === 'WARNING' ? (
-              <AlertTriangle className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" />
+              <AlertTriangle className="w-4 h-4 text-[#D99A24] shrink-0 mt-0.5" />
             ) : (
-              <XCircle className="w-4 h-4 text-[#DC2626] shrink-0 mt-0.5" />
+              <XCircle className="w-4 h-4 text-[#D04444] shrink-0 mt-0.5" />
             )}
             <div className="space-y-0.5">
-              <div className="font-semibold text-[#172033]">{chk.name}</div>
-              <div className="text-[11px] text-[#64748B]">{chk.description}</div>
-              <div className="text-[11px] font-mono text-[#172033] pt-1">{chk.evidence}</div>
+              <div className="font-semibold text-[#202938]">{chk.name}</div>
+              <div className="text-[11px] text-[#667085]">{chk.description}</div>
+              <div className="text-[11px] font-mono text-[#202938] pt-1">{chk.evidence}</div>
             </div>
           </div>
         ))}

@@ -132,13 +132,13 @@ export default function RecommendationsPage() {
         subtitle="Prescriptive cost optimization actions with configuration diffs, risk ratings, and human approval."
       >
         <div className="flex items-center gap-2 bg-emerald-50 border border-emerald-200 rounded-lg px-3 h-9 text-xs font-medium text-emerald-800 tabular-nums">
-          <DollarSign className="w-3.5 h-3.5 text-[#16A34A]" />
+          <DollarSign className="w-3.5 h-3.5 text-[#16845B]" />
           <span>Opportunity:</span>
-          <strong className="text-[#16A34A]">+{formatCurrency(totalPotentialSavings)}/mo</strong>
+          <strong className="text-[#16845B]">+{formatCurrency(totalPotentialSavings)}/mo</strong>
         </div>
 
         <button onClick={handleGenerate} disabled={isGenerating} className="ic-btn-secondary">
-          <RefreshCw className={`w-3.5 h-3.5 ${isGenerating ? 'animate-spin text-[#2563EB]' : ''}`} />
+          <RefreshCw className={`w-3.5 h-3.5 ${isGenerating ? 'animate-spin text-[#3157A4]' : ''}`} />
           <span>{isGenerating ? 'Analyzing...' : 'Scan Resources'}</span>
         </button>
       </PageHeader>
@@ -153,8 +153,8 @@ export default function RecommendationsPage() {
             onClick={() => setServiceFilter(svc)}
             className={`px-3 py-1.5 rounded-lg font-medium transition-colors cursor-pointer ${
               serviceFilter === svc
-                ? 'bg-[#2563EB] text-white'
-                : 'bg-white border border-[#E2E8F0] text-[#64748B] hover:text-[#172033]'
+                ? 'bg-[#3157A4] text-white'
+                : 'bg-white border border-[#E4E7EC] text-[#667085] hover:text-[#202938]'
             }`}
           >
             {svc === 'ALL' ? 'All Services' : svc}
@@ -165,8 +165,8 @@ export default function RecommendationsPage() {
       {/* Professional Recommendation Table */}
       <div className="ic-card overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs text-[#172033]">
-            <thead className="bg-[#F8FAFC] text-[11px] font-medium text-[#64748B] border-b border-[#E2E8F0]">
+          <table className="w-full text-left text-xs text-[#202938]">
+            <thead className="bg-[#F7F8FA] text-[11px] font-medium text-[#667085] border-b border-[#E4E7EC]">
               <tr>
                 <th className="py-3 px-4">Resource</th>
                 <th className="py-3 px-4">Provider</th>
@@ -178,26 +178,26 @@ export default function RecommendationsPage() {
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E2E8F0]">
+            <tbody className="divide-y divide-[#E4E7EC]">
               {filtered.map((rec) => {
                 const curCfg = (rec as any).currentConfiguration;
                 const tgtCfg = (rec as any).targetConfiguration;
                 return (
                   <tr key={rec.id} className="hover:bg-slate-50 transition-colors">
                     <td className="py-3.5 px-4">
-                      <div className="font-medium text-[#172033]">{rec.title}</div>
-                      <div className="text-[11px] font-mono text-[#64748B]">{rec.resourceId}</div>
+                      <div className="font-medium text-[#202938]">{rec.title}</div>
+                      <div className="text-[11px] font-mono text-[#667085]">{rec.resourceId}</div>
                     </td>
-                    <td className="py-3.5 px-4 whitespace-nowrap text-[#64748B]">
+                    <td className="py-3.5 px-4 whitespace-nowrap text-[#667085]">
                       AWS · {rec.service.replace('Amazon ', '')}
                     </td>
-                    <td className="py-3.5 px-4 font-mono text-[11px] text-[#64748B] max-w-[180px] truncate">
+                    <td className="py-3.5 px-4 font-mono text-[11px] text-[#667085] max-w-[180px] truncate">
                       {summarizeConfig(curCfg, rec.currentInstanceType || 'Active')}
                     </td>
-                    <td className="py-3.5 px-4 font-mono text-[11px] text-[#2563EB] max-w-[180px] truncate">
+                    <td className="py-3.5 px-4 font-mono text-[11px] text-[#3157A4] max-w-[180px] truncate">
                       {summarizeConfig(tgtCfg, rec.suggestedInstanceType || rec.actionType)}
                     </td>
-                    <td className="py-3.5 px-4 text-right font-semibold text-[#16A34A] tabular-nums whitespace-nowrap">
+                    <td className="py-3.5 px-4 text-right font-semibold text-[#16845B] tabular-nums whitespace-nowrap">
                       +{formatCurrency(rec.estimatedMonthlySavings)}/mo
                     </td>
                     <td className="py-3.5 px-4 text-center whitespace-nowrap">
@@ -253,7 +253,7 @@ export default function RecommendationsPage() {
                         </button>
                         <button
                           onClick={() => setConfirmAction({ type: 'REJECT', rec })}
-                          className="ic-btn-secondary h-7 px-2 text-[11px] hover:text-[#DC2626]"
+                          className="ic-btn-secondary h-7 px-2 text-[11px] hover:text-[#D04444]"
                           title="Reject"
                         >
                           <X className="w-3 h-3" />
@@ -277,21 +277,21 @@ export default function RecommendationsPage() {
       >
         {detailRec && (
           <div className="space-y-4 text-xs">
-            <div className="p-4 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] space-y-1.5">
-              <div className="font-semibold text-[#172033]">Evidence & Problem Description</div>
-              <p className="text-[#64748B] leading-relaxed">{detailRec.description}</p>
-              <p className="text-[#172033] font-medium pt-1">{detailRec.evidence}</p>
+            <div className="p-4 rounded-lg bg-[#F7F8FA] border border-[#E4E7EC] space-y-1.5">
+              <div className="font-semibold text-[#202938]">Evidence & Problem Description</div>
+              <p className="text-[#667085] leading-relaxed">{detailRec.description}</p>
+              <p className="text-[#202938] font-medium pt-1">{detailRec.evidence}</p>
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <div className="p-3 rounded-lg border border-[#E2E8F0]">
-                <div className="text-[#64748B]">Estimated Monthly Savings</div>
-                <div className="text-base font-semibold text-[#16A34A] tabular-nums mt-1">
+              <div className="p-3 rounded-lg border border-[#E4E7EC]">
+                <div className="text-[#667085]">Estimated Monthly Savings</div>
+                <div className="text-base font-semibold text-[#16845B] tabular-nums mt-1">
                   +{formatCurrency(detailRec.estimatedMonthlySavings)}
                 </div>
               </div>
-              <div className="p-3 rounded-lg border border-[#E2E8F0]">
-                <div className="text-[#64748B]">Confidence & Impact</div>
-                <div className="text-sm font-semibold text-[#172033] mt-1">
+              <div className="p-3 rounded-lg border border-[#E4E7EC]">
+                <div className="text-[#667085]">Confidence & Impact</div>
+                <div className="text-sm font-semibold text-[#202938] mt-1">
                   {(detailRec.confidence * 100).toFixed(0)}% · {detailRec.performanceImpact}
                 </div>
               </div>

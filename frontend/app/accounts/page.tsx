@@ -204,27 +204,27 @@ export default function AccountsPage() {
           <div key={p.id} className="ic-card p-5 flex flex-col justify-between space-y-4">
             <div className="space-y-2.5">
               <div className="flex items-center justify-between gap-2">
-                <div className="p-2 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#172033]">
-                  <Cloud className="w-4 h-4 text-[#2563EB]" />
+                <div className="p-2 rounded-lg bg-[#F7F8FA] border border-[#E4E7EC] text-[#202938]">
+                  <Cloud className="w-4 h-4 text-[#3157A4]" />
                 </div>
                 <StatusBadge label={p.status} tone={p.tone} />
               </div>
-              <h3 className="text-sm font-semibold text-[#172033]">{p.name}</h3>
-              <p className="text-xs text-[#64748B] leading-relaxed">{p.desc}</p>
+              <h3 className="text-sm font-semibold text-[#202938]">{p.name}</h3>
+              <p className="text-xs text-[#667085] leading-relaxed">{p.desc}</p>
             </div>
 
-            <div className="pt-3 border-t border-[#E2E8F0] space-y-1.5 text-xs">
-              <div className="flex justify-between text-[#64748B]">
+            <div className="pt-3 border-t border-[#E4E7EC] space-y-1.5 text-xs">
+              <div className="flex justify-between text-[#667085]">
                 <span>Accounts:</span>
-                <span className="font-semibold text-[#172033] tabular-nums">{p.accountsCount}</span>
+                <span className="font-semibold text-[#202938] tabular-nums">{p.accountsCount}</span>
               </div>
-              <div className="flex justify-between text-[#64748B]">
+              <div className="flex justify-between text-[#667085]">
                 <span>Resources:</span>
-                <span className="font-semibold text-[#172033] tabular-nums">{p.resourceCount}</span>
+                <span className="font-semibold text-[#202938] tabular-nums">{p.resourceCount}</span>
               </div>
-              <div className="flex justify-between text-[#64748B]">
+              <div className="flex justify-between text-[#667085]">
                 <span>Last Sync:</span>
-                <span className="text-[#172033] text-[11px]">{p.lastSync}</span>
+                <span className="text-[#202938] text-[11px]">{p.lastSync}</span>
               </div>
             </div>
           </div>
@@ -234,23 +234,23 @@ export default function AccountsPage() {
       {/* Add AWS Account Panel */}
       {isAdding && (
         <div className="ic-card p-6 space-y-5">
-          <div className="border-b border-[#E2E8F0] pb-3 flex justify-between items-center">
+          <div className="border-b border-[#E4E7EC] pb-3 flex justify-between items-center">
             <div>
-              <h2 className="text-sm font-semibold text-[#172033]">
+              <h2 className="text-sm font-semibold text-[#202938]">
                 Connect AWS Account via STS AssumeRole
               </h2>
-              <p className="text-xs text-[#64748B]">
+              <p className="text-xs text-[#667085]">
                 Read-only IAM access by default; no static secret keys are stored.
               </p>
             </div>
-            <button onClick={() => setIsAdding(false)} className="text-xs text-[#64748B] hover:text-[#172033] cursor-pointer">
+            <button onClick={() => setIsAdding(false)} className="text-xs text-[#667085] hover:text-[#202938] cursor-pointer">
               Cancel
             </button>
           </div>
 
           <form onSubmit={handleConnect} className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-[#172033]">Account Name</label>
+              <label className="text-xs font-medium text-[#202938]">Account Name</label>
               <input
                 type="text"
                 required
@@ -262,7 +262,7 @@ export default function AccountsPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-[#172033]">AWS 12-Digit Account ID</label>
+              <label className="text-xs font-medium text-[#202938]">AWS 12-Digit Account ID</label>
               <input
                 type="text"
                 required
@@ -275,7 +275,7 @@ export default function AccountsPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-[#172033]">IAM Role ARN</label>
+              <label className="text-xs font-medium text-[#202938]">IAM Role ARN</label>
               <input
                 type="text"
                 required
@@ -287,7 +287,7 @@ export default function AccountsPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-medium text-[#172033]">Primary Region</label>
+              <label className="text-xs font-medium text-[#202938]">Primary Region</label>
               <select
                 value={region}
                 onChange={(e) => setRegion(e.target.value)}
@@ -306,9 +306,9 @@ export default function AccountsPage() {
                 id="remediation-toggle"
                 checked={remediationAllowed}
                 onChange={(e) => setRemediationAllowed(e.target.checked)}
-                className="w-4 h-4 accent-[#2563EB] cursor-pointer"
+                className="w-4 h-4 accent-[#3157A4] cursor-pointer"
               />
-              <label htmlFor="remediation-toggle" className="text-xs text-[#64748B] cursor-pointer">
+              <label htmlFor="remediation-toggle" className="text-xs text-[#667085] cursor-pointer">
                 Allow human-approved remediation operations on this account
               </label>
             </div>
@@ -321,22 +321,22 @@ export default function AccountsPage() {
             </div>
           </form>
 
-          <div className="p-4 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] space-y-2">
+          <div className="p-4 rounded-lg bg-[#F7F8FA] border border-[#E4E7EC] space-y-2">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-semibold text-[#172033] flex items-center gap-1.5">
-                <Terminal className="w-3.5 h-3.5 text-[#2563EB]" />
+              <span className="font-semibold text-[#202938] flex items-center gap-1.5">
+                <Terminal className="w-3.5 h-3.5 text-[#3157A4]" />
                 Least-Privilege Read-Only IAM Policy
               </span>
               <button
                 type="button"
                 onClick={handleCopySnippet}
-                className="flex items-center gap-1 text-xs text-[#2563EB] hover:underline cursor-pointer"
+                className="flex items-center gap-1 text-xs text-[#3157A4] hover:underline cursor-pointer"
               >
                 <Copy className="w-3 h-3" />
                 {copiedSnippet ? 'Copied' : 'Copy JSON'}
               </button>
             </div>
-            <pre className="text-[11px] font-mono text-[#64748B] overflow-x-auto max-h-32 p-2.5 rounded bg-white border border-[#E2E8F0]">
+            <pre className="text-[11px] font-mono text-[#667085] overflow-x-auto max-h-32 p-2.5 rounded bg-white border border-[#E4E7EC]">
               {samplePolicyJson}
             </pre>
           </div>
@@ -350,12 +350,12 @@ export default function AccountsPage() {
             <div>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="px-2 h-8 rounded-lg bg-blue-50 border border-blue-200 text-[#2563EB] flex items-center justify-center font-semibold text-[11px]">
+                  <div className="px-2 h-8 rounded-lg bg-blue-50 border border-blue-200 text-[#3157A4] flex items-center justify-center font-semibold text-[11px]">
                     {acc.provider || 'AWS'}
                   </div>
                   <div>
-                    <h3 className="text-xs font-semibold text-[#172033]">{acc.name}</h3>
-                    <div className="font-mono text-[11px] text-[#64748B]">Account: {acc.accountId}</div>
+                    <h3 className="text-xs font-semibold text-[#202938]">{acc.name}</h3>
+                    <div className="font-mono text-[11px] text-[#667085]">Account: {acc.accountId}</div>
                   </div>
                 </div>
                 <StatusBadge
@@ -365,33 +365,33 @@ export default function AccountsPage() {
               </div>
 
               <div className="mt-4 space-y-2 text-xs">
-                <div className="flex justify-between text-[#64748B]">
+                <div className="flex justify-between text-[#667085]">
                   <span>Region:</span>
-                  <span className="font-mono text-[#172033] font-medium">{acc.region}</span>
+                  <span className="font-mono text-[#202938] font-medium">{acc.region}</span>
                 </div>
-                <div className="flex justify-between text-[#64748B]">
+                <div className="flex justify-between text-[#667085]">
                   <span>Tracked Resources:</span>
-                  <span className="text-[#172033] font-semibold tabular-nums">
+                  <span className="text-[#202938] font-semibold tabular-nums">
                     {resourceCounts[acc.id] ?? 0}
                   </span>
                 </div>
-                <div className="flex justify-between text-[#64748B]">
+                <div className="flex justify-between text-[#667085]">
                   <span>Scope:</span>
-                  <span className="text-[#172033] font-medium">
+                  <span className="text-[#202938] font-medium">
                     {acc.remediationAllowed ? 'Read + Approved Remediation' : 'Read-Only'}
                   </span>
                 </div>
-                <div className="flex justify-between text-[#64748B]">
+                <div className="flex justify-between text-[#667085]">
                   <span>Last Sync:</span>
-                  <span className="text-[#172033] text-[11px]">{formatDate(acc.lastSyncAt)}</span>
+                  <span className="text-[#202938] text-[11px]">{formatDate(acc.lastSyncAt)}</span>
                 </div>
               </div>
             </div>
 
-            <div className="pt-3 border-t border-[#E2E8F0] flex items-center justify-between text-xs">
+            <div className="pt-3 border-t border-[#E4E7EC] flex items-center justify-between text-xs">
               <button
                 onClick={() => setDisconnectTarget(acc)}
-                className="text-[11px] text-[#64748B] hover:text-[#DC2626] inline-flex items-center gap-1 cursor-pointer"
+                className="text-[11px] text-[#667085] hover:text-[#D04444] inline-flex items-center gap-1 cursor-pointer"
               >
                 <Trash2 className="w-3 h-3" />
                 Disconnect
@@ -400,7 +400,7 @@ export default function AccountsPage() {
               <button
                 onClick={() => handleSyncAccount(acc)}
                 disabled={syncingId === acc.id}
-                className="text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                className="text-xs font-semibold text-[#3157A4] hover:text-[#264687] flex items-center gap-1 cursor-pointer disabled:opacity-50"
               >
                 <RefreshCw className={`w-3 h-3 ${syncingId === acc.id ? 'animate-spin' : ''}`} />
                 {syncingId === acc.id ? 'Syncing...' : 'Sync Now'}

@@ -77,7 +77,7 @@ export default function ResourcesPage() {
         subtitle="Live catalog of monitored AWS compute, storage, and networking assets with FinOps rightsizing flags."
       />
 
-      <div className="p-4 rounded-xl bg-white border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs shadow-xs">
+      <div className="p-4 rounded-lg bg-white border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs shadow-xs">
         <div className="relative w-full sm:w-80">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
           <input
@@ -105,7 +105,7 @@ export default function ResourcesPage() {
         </div>
       </div>
 
-      <div className="rounded-xl bg-white border border-slate-200 overflow-hidden shadow-xs">
+      <div className="rounded-lg bg-white border border-slate-200 overflow-hidden shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs text-slate-700">
             <thead className="bg-slate-50 text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-200 font-semibold">
@@ -135,7 +135,7 @@ export default function ResourcesPage() {
                 filtered.map((item) => (
                   <tr key={item.id} className="hover:bg-slate-50 transition-colors">
                     <td className="py-3.5 px-5">
-                      <Link href={`/resources/${item.id}`} className="font-semibold text-[#2563EB] hover:underline">
+                      <Link href={`/resources/${item.id}`} className="font-semibold text-[#3157A4] hover:underline">
                         {item.name}
                       </Link>
                       <div className="text-[11px] font-mono text-slate-500">{item.id}</div>

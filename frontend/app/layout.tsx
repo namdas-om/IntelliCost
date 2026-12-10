@@ -20,7 +20,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full" suppressHydrationWarning>
       <body
-        className="antialiased min-h-screen bg-[#F8FAFC] text-slate-900 selection:bg-blue-600 selection:text-white"
+        className="antialiased min-h-screen bg-[#F7F8FA] text-slate-900 selection:bg-blue-600 selection:text-white"
         suppressHydrationWarning
       >
         <ThemeProvider>

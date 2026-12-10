@@ -22,8 +22,8 @@ interface SpendChartProps {
 
 export default function SpendChart({
   data,
-  title = 'Cloud Cost Trends & Forecasting',
-  subtitle = 'Actual vs ARIMA predicted expenditure with 85% confidence interval',
+  title = 'Cloud Spending Trend',
+  subtitle = 'Actual expenditure compared with expected baseline',
 }: SpendChartProps) {
   const { formatCurrency, convertAmount, symbol } = useCurrency();
   const [viewMode, setViewMode] = useState<'daily' | 'monthly'>('daily');
@@ -70,34 +70,34 @@ export default function SpendChart({
     if (active && payload && payload.length) {
       const point = payload[0].payload;
       return (
-        <div className="rounded-xl bg-white text-slate-900 border border-slate-200 p-3 shadow-lg text-xs space-y-1.5 min-w-[220px]">
-          <div className="font-semibold text-slate-900 border-b border-slate-100 pb-1.5 flex justify-between items-center">
+        <div className="rounded-lg bg-white text-[#202938] border border-[#E4E7EC] p-3 shadow-md text-xs space-y-1.5 min-w-[210px]">
+          <div className="font-semibold text-[#202938] border-b border-[#E4E7EC] pb-1.5 flex justify-between items-center">
             <span>{label}</span>
             {point.isAnomaly && (
-              <span className="text-[10px] font-semibold text-red-700 bg-red-50 px-1.5 py-0.5 rounded border border-red-200">
-                Anomaly Spike
+              <span className="text-[10px] font-medium text-[#D04444] bg-[#FEF3F2] px-1.5 py-0.5 rounded border border-[#F9D0CE]">
+                Spike
               </span>
             )}
           </div>
-          <div className="flex justify-between gap-4 text-slate-600">
+          <div className="flex justify-between gap-4 text-[#667085]">
             <span className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-blue-600" />
-              Actual Billed:
+              <span className="w-2 h-2 rounded-full bg-[#3157A4]" />
+              Actual:
             </span>
-            <span className="font-mono font-semibold text-slate-900">
+            <span className="font-mono font-semibold text-[#202938] tabular-nums">
               {formatCurrency(point.rawActualCost ?? point.actualCost)}
             </span>
           </div>
-          <div className="flex justify-between gap-4 text-slate-500">
+          <div className="flex justify-between gap-4 text-[#667085]">
             <span className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-slate-400" />
-              ARIMA Baseline:
+              <span className="w-2 h-2 rounded-full bg-[#98A2B3]" />
+              Baseline:
             </span>
-            <span className="font-mono">{formatCurrency(point.rawExpectedCost ?? point.expectedCost)}</span>
+            <span className="font-mono tabular-nums">{formatCurrency(point.rawExpectedCost ?? point.expectedCost)}</span>
           </div>
-          <div className="flex justify-between gap-4 text-slate-500 text-[11px] pt-1 border-t border-slate-100">
-            <span>Forecast Range:</span>
-            <span className="font-mono text-slate-700">
+          <div className="flex justify-between gap-4 text-[#667085] text-[11px] pt-1 border-t border-[#E4E7EC]">
+            <span>Range:</span>
+            <span className="font-mono text-[#202938] tabular-nums">
               {formatCurrency(point.rawLowerBound ?? point.lowerBound)} – {formatCurrency(point.rawUpperBound ?? point.upperBound)}
             </span>
           </div>
@@ -108,47 +108,45 @@ export default function SpendChart({
   };
 
   return (
-    <div className="rounded-xl bg-white border border-slate-200 p-5 shadow-xs">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-100 gap-3">
+    <div className="ic-card p-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#E4E7EC] gap-3">
         <div>
-          <h3 className="text-sm font-semibold text-slate-900">{title}</h3>
-          <p className="text-xs text-slate-500 mt-0.5">{subtitle}</p>
+          <h3 className="text-sm font-semibold text-[#202938]">{title}</h3>
+          <p className="text-xs text-[#667085] mt-0.5">{subtitle}</p>
         </div>
 
         <div className="flex items-center gap-4 text-xs">
-          {/* Daily / Monthly toggle */}
-          <div className="flex items-center bg-slate-100 border border-slate-200 rounded-lg p-0.5">
+          <div className="flex items-center bg-[#F7F8FA] border border-[#E4E7EC] rounded-[6px] p-0.5">
             <button
               onClick={() => setViewMode('daily')}
-              className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all cursor-pointer ${
+              className={`px-2.5 py-1 rounded-[4px] text-xs transition-colors cursor-pointer ${
                 viewMode === 'daily'
-                  ? 'bg-white text-slate-900 shadow-xs font-semibold'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-[#202938] border border-[#E4E7EC] font-medium'
+                  : 'text-[#667085] hover:text-[#202938]'
               }`}
             >
               Daily
             </button>
             <button
               onClick={() => setViewMode('monthly')}
-              className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all cursor-pointer ${
+              className={`px-2.5 py-1 rounded-[4px] text-xs transition-colors cursor-pointer ${
                 viewMode === 'monthly'
-                  ? 'bg-white text-slate-900 shadow-xs font-semibold'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white text-[#202938] border border-[#E4E7EC] font-medium'
+                  : 'text-[#667085] hover:text-[#202938]'
               }`}
             >
               Monthly
             </button>
           </div>
 
-          {/* Indicators */}
           <div className="hidden sm:flex items-center gap-3 text-[11px]">
-            <span className="flex items-center gap-1.5 text-slate-700 font-medium">
-              <span className="w-3 h-0.5 bg-blue-600 rounded-full" />
+            <span className="flex items-center gap-1.5 text-[#202938] font-medium">
+              <span className="w-3 h-0.5 bg-[#3157A4]" />
               Actual
             </span>
-            <span className="flex items-center gap-1.5 text-slate-500">
-              <span className="w-3 h-0.5 bg-slate-400 rounded-full" />
-              ARIMA Forecast
+            <span className="flex items-center gap-1.5 text-[#667085]">
+              <span className="w-3 h-0.5 bg-[#98A2B3]" />
+              Expected
             </span>
           </div>
         </div>
@@ -157,19 +155,12 @@ export default function SpendChart({
       <div className="mt-4 h-72 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <ComposedChart data={convertedData} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
-            <defs>
-              <linearGradient id="spendBand" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#2563EB" stopOpacity={0.12} />
-                <stop offset="95%" stopColor="#2563EB" stopOpacity={0.01} />
-              </linearGradient>
-            </defs>
-
-            <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
+            <CartesianGrid strokeDasharray="3 3" stroke="#E4E7EC" vertical={false} />
 
             <XAxis
               dataKey="date"
-              stroke="#64748B"
-              tick={{ fill: '#64748B', fontSize: 11, fontWeight: 500 }}
+              stroke="#667085"
+              tick={{ fill: '#667085', fontSize: 11, fontWeight: 500 }}
               tickLine={false}
               tickFormatter={(v) => {
                 const parts = v.split('-');
@@ -178,8 +169,8 @@ export default function SpendChart({
             />
 
             <YAxis
-              stroke="#64748B"
-              tick={{ fill: '#64748B', fontSize: 11, fontWeight: 500 }}
+              stroke="#667085"
+              tick={{ fill: '#667085', fontSize: 11, fontWeight: 500 }}
               tickLine={false}
               axisLine={false}
               tickFormatter={(v) => {
@@ -196,13 +187,14 @@ export default function SpendChart({
               type="monotone"
               dataKey="upperBound"
               stroke="transparent"
-              fill="url(#spendBand)"
+              fill="#3157A4"
+              fillOpacity={0.05}
             />
 
             <Line
               type="monotone"
               dataKey="expectedCost"
-              stroke="#94A3B8"
+              stroke="#98A2B3"
               strokeWidth={1.5}
               strokeDasharray="4 4"
               dot={false}
@@ -211,8 +203,8 @@ export default function SpendChart({
             <Line
               type="monotone"
               dataKey="actualCost"
-              stroke="#2563EB"
-              strokeWidth={2.25}
+              stroke="#3157A4"
+              strokeWidth={2}
               dot={(props: any) => {
                 const { cx, cy, payload } = props;
                 if (payload.isAnomaly) {
@@ -221,14 +213,14 @@ export default function SpendChart({
                       key={`anom-${payload.date}`}
                       cx={cx}
                       cy={cy}
-                      r={5}
-                      fill="#DC2626"
+                      r={4.5}
+                      fill="#D04444"
                       stroke="#FFFFFF"
-                      strokeWidth={2}
+                      strokeWidth={1.5}
                     />
                   );
                 }
-                return <circle key={`dot-${payload.date}`} cx={cx} cy={cy} r={2} fill="#2563EB" />;
+                return <circle key={`dot-${payload.date}`} cx={cx} cy={cy} r={1.5} fill="#3157A4" />;
               }}
             />
           </ComposedChart>

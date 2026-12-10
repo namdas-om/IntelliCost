@@ -171,13 +171,13 @@ export default function AlertsPage() {
               key={prov}
               onClick={() => setProviderFilter(providerFilter === prov ? 'ALL' : prov)}
               className={`ic-card p-4 text-left transition-all cursor-pointer ${
-                providerFilter === prov ? 'ring-2 ring-[#2563EB] border-[#2563EB]' : ''
+                providerFilter === prov ? 'ring-2 ring-[#3157A4] border-[#3157A4]' : ''
               }`}
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Cloud className="w-4 h-4 text-[#2563EB]" />
-                  <span className="text-xs font-semibold text-[#172033]">{prov}</span>
+                  <Cloud className="w-4 h-4 text-[#3157A4]" />
+                  <span className="text-xs font-semibold text-[#202938]">{prov}</span>
                 </div>
                 <StatusBadge
                   label={hasCrit ? 'Critical' : hasHigh ? 'Warning' : 'Healthy'}
@@ -185,14 +185,14 @@ export default function AlertsPage() {
                 />
               </div>
               <div className="mt-3 flex items-baseline justify-between">
-                <span className="text-lg font-semibold text-[#172033] tabular-nums">
+                <span className="text-lg font-semibold text-[#202938] tabular-nums">
                   {formatCurrency(stat?.cost ?? 0)}
                 </span>
-                <span className="text-[11px] text-[#64748B]">
+                <span className="text-[11px] text-[#667085]">
                   {provAnoms.length} active alert{provAnoms.length === 1 ? '' : 's'}
                 </span>
               </div>
-              <div className="mt-1 text-[11px] text-[#64748B]">
+              <div className="mt-1 text-[11px] text-[#667085]">
                 {prov === 'AWS' ? 'Live STS / Synthetic Hybrid' : 'Synthetic Simulator Active'} ·{' '}
                 {stat?.resource_count ?? 0} resources
               </div>
@@ -204,7 +204,7 @@ export default function AlertsPage() {
       {/* Filters Toolbar */}
       <div className="ic-card p-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
         <div className="relative w-full sm:w-80">
-          <Search className="w-4 h-4 text-[#94A3B8] absolute left-3 top-2.5" />
+          <Search className="w-4 h-4 text-[#98A2B3] absolute left-3 top-2.5" />
           <input
             type="text"
             value={searchQuery}
@@ -246,20 +246,20 @@ export default function AlertsPage() {
         <div className="lg:col-span-2 space-y-4">
           {/* Unread Notification Queue */}
           <div className="ic-card p-5 space-y-3">
-            <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
+            <div className="flex items-center justify-between border-b border-[#E4E7EC] pb-3">
               <div className="flex items-center gap-2">
-                <Bell className="w-4 h-4 text-[#2563EB]" />
-                <h2 className="text-sm font-semibold text-[#172033]">System Notifications</h2>
+                <Bell className="w-4 h-4 text-[#3157A4]" />
+                <h2 className="text-sm font-semibold text-[#202938]">System Notifications</h2>
               </div>
               <StatusBadge label={`${unreadCount} Unread`} tone={unreadCount > 0 ? 'warning' : 'neutral'} />
             </div>
 
             {notifications.length === 0 ? (
-              <div className="py-6 text-center text-xs text-[#94A3B8]">
+              <div className="py-6 text-center text-xs text-[#98A2B3]">
                 No pending notifications in database.
               </div>
             ) : (
-              <div className="divide-y divide-[#E2E8F0]">
+              <div className="divide-y divide-[#E4E7EC]">
                 {notifications.map((n) => (
                   <div
                     key={n.id}
@@ -270,16 +270,16 @@ export default function AlertsPage() {
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
                         <StatusBadge label={n.severity} tone={severityTone(n.severity)} />
-                        <span className="font-semibold text-[#172033]">{n.title}</span>
+                        <span className="font-semibold text-[#202938]">{n.title}</span>
                       </div>
-                      <p className="text-[#64748B]">{n.message}</p>
+                      <p className="text-[#667085]">{n.message}</p>
                     </div>
                     {!n.read && (
                       <button
                         onClick={() => handleMarkRead(n.id)}
                         className="ic-btn-secondary h-7 px-2.5 text-[11px] shrink-0"
                       >
-                        <CheckCircle2 className="w-3 h-3 text-[#16A34A]" />
+                        <CheckCircle2 className="w-3 h-3 text-[#16845B]" />
                         <span>Acknowledge</span>
                       </button>
                     )}
@@ -291,36 +291,36 @@ export default function AlertsPage() {
 
           {/* Anomaly Alerts Table */}
           <div className="ic-card overflow-hidden">
-            <div className="p-4 border-b border-[#E2E8F0] flex items-center justify-between">
+            <div className="p-4 border-b border-[#E4E7EC] flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4 text-[#DC2626]" />
-                <h2 className="text-sm font-semibold text-[#172033]">Active Cost Anomaly Alerts</h2>
+                <AlertTriangle className="w-4 h-4 text-[#D04444]" />
+                <h2 className="text-sm font-semibold text-[#202938]">Active Cost Anomaly Alerts</h2>
               </div>
-              <span className="text-xs text-[#64748B]">{filteredAnomalies.length} matched</span>
+              <span className="text-xs text-[#667085]">{filteredAnomalies.length} matched</span>
             </div>
 
-            <div className="divide-y divide-[#E2E8F0]">
+            <div className="divide-y divide-[#E4E7EC]">
               {filteredAnomalies.map((a) => (
                 <div
                   key={a.id}
-                  className="p-4 hover:bg-[#F8FAFC] transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
+                  className="p-4 hover:bg-[#F7F8FA] transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 flex-wrap">
                       <StatusBadge label={a.severity} tone={severityTone(a.severity)} />
-                      <span className="font-mono font-semibold text-[#2563EB]">{a.id}</span>
-                      <span className="font-semibold text-[#172033]">{a.service}</span>
-                      <span className="font-mono text-[11px] text-[#64748B]">{a.resourceId}</span>
+                      <span className="font-mono font-semibold text-[#3157A4]">{a.id}</span>
+                      <span className="font-semibold text-[#202938]">{a.service}</span>
+                      <span className="font-mono text-[11px] text-[#667085]">{a.resourceId}</span>
                     </div>
-                    <p className="text-[#64748B]">{a.summary}</p>
+                    <p className="text-[#667085]">{a.summary}</p>
                   </div>
 
                   <div className="flex items-center gap-3 shrink-0">
                     <div className="text-right">
-                      <div className="font-semibold text-[#172033] tabular-nums">
+                      <div className="font-semibold text-[#202938] tabular-nums">
                         {formatCurrency(a.actualCost)}
                       </div>
-                      <div className="text-[11px] text-[#DC2626] tabular-nums">
+                      <div className="text-[11px] text-[#D04444] tabular-nums">
                         +{a.deviationPercentage.toFixed(1)}% vs baseline
                       </div>
                     </div>
@@ -348,23 +348,23 @@ export default function AlertsPage() {
 
         {/* Cloud Event Stream */}
         <div className="ic-card p-5 space-y-4 h-fit">
-          <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
+          <div className="flex items-center justify-between border-b border-[#E4E7EC] pb-3">
             <div className="flex items-center gap-2">
-              <Activity className="w-4 h-4 text-[#2563EB]" />
-              <h2 className="text-sm font-semibold text-[#172033]">Multi-Cloud Event Stream</h2>
+              <Activity className="w-4 h-4 text-[#3157A4]" />
+              <h2 className="text-sm font-semibold text-[#202938]">Multi-Cloud Event Stream</h2>
             </div>
-            <span className="text-[11px] text-[#64748B]">{filteredEvents.length} events</span>
+            <span className="text-[11px] text-[#667085]">{filteredEvents.length} events</span>
           </div>
 
           <div className="space-y-3 max-h-[540px] overflow-y-auto pr-1">
             {filteredEvents.map((ev) => (
-              <div key={ev.id} className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] space-y-1.5 text-xs">
+              <div key={ev.id} className="p-3 rounded-lg bg-[#F7F8FA] border border-[#E4E7EC] space-y-1.5 text-xs">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono font-semibold text-[#172033]">{ev.event_name}</span>
+                  <span className="font-mono font-semibold text-[#202938]">{ev.event_name}</span>
                   <StatusBadge label={ev.provider} tone="info" />
                 </div>
-                <p className="text-[11px] text-[#64748B] leading-relaxed">{ev.details}</p>
-                <div className="flex items-center justify-between text-[10px] text-[#94A3B8] pt-1">
+                <p className="text-[11px] text-[#667085] leading-relaxed">{ev.details}</p>
+                <div className="flex items-center justify-between text-[10px] text-[#98A2B3] pt-1">
                   <span className="font-mono truncate max-w-[160px]">{ev.resource_id || ev.event_source}</span>
                   <span>{ev.event_time ? formatDate(ev.event_time) : 'Recent'}</span>
                 </div>

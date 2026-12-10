@@ -39,9 +39,9 @@ export default function ApprovalsPage() {
   if (!isFinOpsEngineer) {
     return (
       <div className="ic-card p-10 text-center space-y-3 max-w-lg mx-auto mt-10">
-        <Lock className="w-8 h-8 text-[#64748B] mx-auto" />
-        <h2 className="text-base font-semibold text-[#172033]">FinOps Engineer Access Required</h2>
-        <p className="text-xs text-[#64748B]">
+        <Lock className="w-8 h-8 text-[#667085] mx-auto" />
+        <h2 className="text-base font-semibold text-[#202938]">FinOps Engineer Access Required</h2>
+        <p className="text-xs text-[#667085]">
           Human approval queues and dual-custody cloud action sign-off are restricted to the FinOps Engineer Console.
         </p>
         <div className="pt-2 flex justify-center gap-2">
@@ -107,14 +107,14 @@ export default function ApprovalsPage() {
 
       <div className="space-y-4">
         {currentList.length === 0 ? (
-          <div className="p-12 text-center rounded-xl bg-white border border-slate-200 text-slate-400 text-xs">
+          <div className="p-12 text-center rounded-lg bg-white border border-slate-200 text-slate-400 text-xs">
             No approval requests in this category.
           </div>
         ) : (
           currentList.map((req) => (
             <div
               key={req.id}
-              className="rounded-xl bg-white border border-slate-200 p-5 shadow-xs space-y-4 hover:border-slate-300 transition-colors"
+              className="rounded-lg bg-white border border-slate-200 p-5 shadow-xs space-y-4 hover:border-slate-300 transition-colors"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
                 <div className="flex items-center gap-3">

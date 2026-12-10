@@ -83,17 +83,17 @@ export default function CostScanModal({ open, onClose, onComplete }: CostScanMod
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/45">
-      <div className="w-full max-w-lg rounded-xl bg-white border border-[#E2E8F0] shadow-xl overflow-hidden">
-        <div className="px-5 py-4 border-b border-[#E2E8F0] flex items-center justify-between">
+      <div className="w-full max-w-lg rounded-lg bg-white border border-[#E4E7EC] shadow-xl overflow-hidden">
+        <div className="px-5 py-4 border-b border-[#E4E7EC] flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#2563EB]" />
-            <h2 className="text-sm font-semibold text-[#172033]">
+            <Sparkles className="w-4 h-4 text-[#3157A4]" />
+            <h2 className="text-sm font-semibold text-[#202938]">
               IntelliCost Multi-Cloud AI Cost Scan
             </h2>
           </div>
           <button
             onClick={onClose}
-            className="p-1 rounded text-[#64748B] hover:text-[#172033] hover:bg-slate-100 cursor-pointer"
+            className="p-1 rounded text-[#667085] hover:text-[#202938] hover:bg-slate-100 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -107,16 +107,16 @@ export default function CostScanModal({ open, onClose, onComplete }: CostScanMod
               return (
                 <div
                   key={p.id}
-                  className="p-2.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between"
+                  className="p-2.5 rounded-lg bg-[#F7F8FA] border border-[#E4E7EC] flex items-center justify-between"
                 >
                   <div className="flex items-center gap-2">
-                    <Cloud className="w-3.5 h-3.5 text-[#2563EB]" />
-                    <span className="font-medium text-[#172033]">{p.label}</span>
+                    <Cloud className="w-3.5 h-3.5 text-[#3157A4]" />
+                    <span className="font-medium text-[#202938]">{p.label}</span>
                   </div>
                   {completed ? (
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#16A34A]" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#16845B]" />
                   ) : (
-                    <Loader2 className="w-3.5 h-3.5 text-[#2563EB] animate-spin" />
+                    <Loader2 className="w-3.5 h-3.5 text-[#3157A4] animate-spin" />
                   )}
                 </div>
               );
@@ -131,13 +131,13 @@ export default function CostScanModal({ open, onClose, onComplete }: CostScanMod
               return (
                 <div key={label} className="flex items-center gap-2.5">
                   {isFinished ? (
-                    <CheckCircle2 className="w-4 h-4 text-[#16A34A] shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-[#16845B] shrink-0" />
                   ) : isActive ? (
-                    <Loader2 className="w-4 h-4 text-[#2563EB] animate-spin shrink-0" />
+                    <Loader2 className="w-4 h-4 text-[#3157A4] animate-spin shrink-0" />
                   ) : (
                     <span className="w-4 h-4 rounded-full border border-[#CBD5E1] shrink-0" />
                   )}
-                  <span className={isFinished || isActive ? 'text-[#172033] font-medium' : 'text-[#94A3B8]'}>
+                  <span className={isFinished || isActive ? 'text-[#202938] font-medium' : 'text-[#98A2B3]'}>
                     {label}
                   </span>
                 </div>
@@ -165,7 +165,7 @@ export default function CostScanModal({ open, onClose, onComplete }: CostScanMod
           )}
         </div>
 
-        <div className="px-5 py-3 bg-[#F8FAFC] border-t border-[#E2E8F0] flex justify-end">
+        <div className="px-5 py-3 bg-[#F7F8FA] border-t border-[#E4E7EC] flex justify-end">
           <button onClick={onClose} className="ic-btn-secondary h-8 px-3 text-xs">
             {done ? 'Done' : 'Run in Background'}
           </button>

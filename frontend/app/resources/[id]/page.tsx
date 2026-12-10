@@ -40,13 +40,13 @@ export default function ResourceDetailPage() {
   }, [resourceId]);
 
   if (loading) {
-    return <div className="p-8 text-xs text-[#64748B]">Loading resource metadata...</div>;
+    return <div className="p-8 text-xs text-[#667085]">Loading resource metadata...</div>;
   }
 
   if (!resource) {
     return (
       <div className="ic-card p-8 text-center space-y-3">
-        <div className="text-sm font-semibold text-[#172033]">Resource not found ({resourceId})</div>
+        <div className="text-sm font-semibold text-[#202938]">Resource not found ({resourceId})</div>
         <Link href="/resources" className="ic-btn-secondary inline-flex">
           <ArrowLeft className="w-3.5 h-3.5" />
           Back to Resource Explorer
@@ -69,14 +69,14 @@ export default function ResourceDetailPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="ic-card p-5">
-          <div className="text-xs text-[#64748B]">Estimated Monthly Spend</div>
-          <div className="text-2xl font-semibold text-[#172033] tabular-nums mt-1">
+          <div className="text-xs text-[#667085]">Estimated Monthly Spend</div>
+          <div className="text-2xl font-semibold text-[#202938] tabular-nums mt-1">
             {formatCurrency(resource.monthly_cost_usd ?? 0)}
           </div>
-          <div className="text-[11px] text-[#64748B] mt-1 font-mono">{resource.id}</div>
+          <div className="text-[11px] text-[#667085] mt-1 font-mono">{resource.id}</div>
         </div>
         <div className="ic-card p-5">
-          <div className="text-xs text-[#64748B]">Runtime State & Provenance</div>
+          <div className="text-xs text-[#667085]">Runtime State & Provenance</div>
           <div className="flex items-center gap-2 mt-2">
             <StatusBadge
               label={resource.state}
@@ -84,11 +84,11 @@ export default function ResourceDetailPage() {
             />
             {resource.is_synthetic && <StatusBadge label="Synthetic Demo" tone="info" />}
           </div>
-          <div className="text-[11px] text-[#64748B] mt-2">Account: {resource.account_id}</div>
+          <div className="text-[11px] text-[#667085] mt-2">Account: {resource.account_id}</div>
         </div>
         <div className="ic-card p-5">
-          <div className="text-xs text-[#64748B]">Configuration Spec</div>
-          <pre className="text-[11px] font-mono text-[#172033] mt-2 overflow-x-auto">
+          <div className="text-xs text-[#667085]">Configuration Spec</div>
+          <pre className="text-[11px] font-mono text-[#202938] mt-2 overflow-x-auto">
             {JSON.stringify(resource.configuration || {}, null, 2)}
           </pre>
         </div>
@@ -96,18 +96,18 @@ export default function ResourceDetailPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="ic-card p-5 space-y-3 text-xs">
-          <div className="flex items-center gap-2 font-semibold text-[#172033]">
-            <AlertTriangle className="w-4 h-4 text-[#DC2626]" />
+          <div className="flex items-center gap-2 font-semibold text-[#202938]">
+            <AlertTriangle className="w-4 h-4 text-[#D04444]" />
             Linked Cost Anomalies ({anomalies.length})
           </div>
           {anomalies.length === 0 ? (
-            <div className="text-[#94A3B8] py-4">No cost anomalies recorded on this resource.</div>
+            <div className="text-[#98A2B3] py-4">No cost anomalies recorded on this resource.</div>
           ) : (
             anomalies.map((a) => (
-              <div key={a.id} className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between">
+              <div key={a.id} className="p-3 rounded-lg bg-[#F7F8FA] border border-[#E4E7EC] flex items-center justify-between">
                 <div>
-                  <div className="font-semibold text-[#172033]">{a.id} · {a.severity}</div>
-                  <div className="text-[#64748B]">{a.summary}</div>
+                  <div className="font-semibold text-[#202938]">{a.id} · {a.severity}</div>
+                  <div className="text-[#667085]">{a.summary}</div>
                 </div>
                 <Link href={`/anomalies/${a.id}`} className="ic-btn-secondary h-7 px-2.5 text-[11px]">
                   Inspect
@@ -118,18 +118,18 @@ export default function ResourceDetailPage() {
         </div>
 
         <div className="ic-card p-5 space-y-3 text-xs">
-          <div className="flex items-center gap-2 font-semibold text-[#172033]">
-            <Lightbulb className="w-4 h-4 text-[#2563EB]" />
+          <div className="flex items-center gap-2 font-semibold text-[#202938]">
+            <Lightbulb className="w-4 h-4 text-[#3157A4]" />
             Optimization Opportunities ({recommendations.length})
           </div>
           {recommendations.length === 0 ? (
-            <div className="text-[#94A3B8] py-4">No active rightsizing recommendations.</div>
+            <div className="text-[#98A2B3] py-4">No active rightsizing recommendations.</div>
           ) : (
             recommendations.map((r) => (
-              <div key={r.id} className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between">
+              <div key={r.id} className="p-3 rounded-lg bg-[#F7F8FA] border border-[#E4E7EC] flex items-center justify-between">
                 <div>
-                  <div className="font-semibold text-[#172033]">{r.title}</div>
-                  <div className="text-[#16A34A] font-medium">
+                  <div className="font-semibold text-[#202938]">{r.title}</div>
+                  <div className="text-[#16845B] font-medium">
                     Save {formatCurrency(r.estimatedMonthlySavings)}/mo
                   </div>
                 </div>

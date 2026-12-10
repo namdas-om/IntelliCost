@@ -29,9 +29,9 @@ export default function RootCauseByIdPage() {
   if (!isFinOpsEngineer) {
     return (
       <div className="ic-card p-10 text-center space-y-3 max-w-lg mx-auto mt-10">
-        <Lock className="w-8 h-8 text-[#64748B] mx-auto" />
-        <h2 className="text-base font-semibold text-[#172033]">FinOps Engineer Access Required</h2>
-        <p className="text-xs text-[#64748B]">
+        <Lock className="w-8 h-8 text-[#667085] mx-auto" />
+        <h2 className="text-base font-semibold text-[#202938]">FinOps Engineer Access Required</h2>
+        <p className="text-xs text-[#667085]">
           Root cause telemetry & SHAP attribution are available exclusively in the FinOps Engineer Console.
         </p>
         <div className="pt-2 flex justify-center gap-2">
@@ -55,7 +55,7 @@ export default function RootCauseByIdPage() {
       </PageHeader>
 
       {loading ? (
-        <div className="ic-card p-10 text-center text-xs text-[#64748B]">
+        <div className="ic-card p-10 text-center text-xs text-[#667085]">
           Computing causal attribution & CloudTrail correlation...
         </div>
       ) : (

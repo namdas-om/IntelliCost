@@ -47,13 +47,13 @@ export default function AnomalyDetailPage() {
   };
 
   if (isLoading) {
-    return <div className="p-8 text-xs text-[#64748B]">Loading anomaly telemetry...</div>;
+    return <div className="p-8 text-xs text-[#667085]">Loading anomaly telemetry...</div>;
   }
 
   if (!anomaly) {
     return (
       <div className="ic-card p-8 text-center space-y-3">
-        <div className="text-sm font-semibold text-[#172033]">Anomaly not found ({anomalyId})</div>
+        <div className="text-sm font-semibold text-[#202938]">Anomaly not found ({anomalyId})</div>
         <Link href="/anomalies" className="ic-btn-secondary inline-flex">
           <ArrowLeft className="w-3.5 h-3.5" />
           Back to Anomalies
@@ -91,26 +91,26 @@ export default function AnomalyDetailPage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="ic-card p-4">
-          <div className="text-xs text-[#64748B]">Actual Cost</div>
-          <div className="text-xl font-semibold text-[#172033] tabular-nums mt-1">
+          <div className="text-xs text-[#667085]">Actual Cost</div>
+          <div className="text-xl font-semibold text-[#202938] tabular-nums mt-1">
             {formatCurrency(anomaly.actualCost)}
           </div>
-          <div className="text-[11px] text-[#DC2626] mt-1">
+          <div className="text-[11px] text-[#D04444] mt-1">
             +{anomaly.deviationPercentage.toFixed(1)}% above forecast
           </div>
         </div>
         <div className="ic-card p-4">
-          <div className="text-xs text-[#64748B]">Expected Baseline</div>
-          <div className="text-xl font-semibold text-[#172033] tabular-nums mt-1">
+          <div className="text-xs text-[#667085]">Expected Baseline</div>
+          <div className="text-xl font-semibold text-[#202938] tabular-nums mt-1">
             {formatCurrency(anomaly.expectedCost)}
           </div>
-          <div className="text-[11px] text-[#64748B] mt-1">
+          <div className="text-[11px] text-[#667085] mt-1">
             Excess: {formatCurrency(anomaly.deviationAbsolute)}
           </div>
         </div>
         <div className="ic-card p-4">
-          <div className="text-xs text-[#64748B]">Ensemble Anomaly Score</div>
-          <div className="text-xl font-semibold text-[#2563EB] tabular-nums mt-1">
+          <div className="text-xs text-[#667085]">Ensemble Anomaly Score</div>
+          <div className="text-xl font-semibold text-[#3157A4] tabular-nums mt-1">
             {(anomaly.anomalyScore * 100).toFixed(0)} / 100
           </div>
           <div className="mt-1">
@@ -118,11 +118,11 @@ export default function AnomalyDetailPage() {
           </div>
         </div>
         <div className="ic-card p-4">
-          <div className="text-xs text-[#64748B]">Investigation Status</div>
+          <div className="text-xs text-[#667085]">Investigation Status</div>
           <div className="mt-2">
             <StatusBadge label={anomaly.status} tone="info" />
           </div>
-          <div className="text-[11px] text-[#64748B] mt-2">
+          <div className="text-[11px] text-[#667085] mt-2">
             Detected {formatDate(anomaly.detectedAt)}
           </div>
         </div>
@@ -130,11 +130,11 @@ export default function AnomalyDetailPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="ic-card p-5 space-y-4">
-          <h2 className="text-sm font-semibold text-[#172033] flex items-center gap-2">
-            <Activity className="w-4 h-4 text-[#2563EB]" />
+          <h2 className="text-sm font-semibold text-[#202938] flex items-center gap-2">
+            <Activity className="w-4 h-4 text-[#3157A4]" />
             Multi-Model Ensemble Attribution
           </h2>
-          <p className="text-xs text-[#64748B] leading-relaxed">{anomaly.summary}</p>
+          <p className="text-xs text-[#667085] leading-relaxed">{anomaly.summary}</p>
           <div className="space-y-3 pt-2">
             {[
               { label: 'Isolation Forest (Scikit-learn)', val: anomaly.modelsTriggered.isolationForest },
@@ -143,14 +143,14 @@ export default function AnomalyDetailPage() {
             ].map((m) => (
               <div key={m.label} className="space-y-1 text-xs">
                 <div className="flex justify-between">
-                  <span className="font-medium text-[#172033]">{m.label}</span>
-                  <span className="font-mono font-semibold text-[#2563EB] tabular-nums">
+                  <span className="font-medium text-[#202938]">{m.label}</span>
+                  <span className="font-mono font-semibold text-[#3157A4] tabular-nums">
                     {(m.val * 100).toFixed(0)}%
                   </span>
                 </div>
                 <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
                   <div
-                    className="h-full bg-[#2563EB] rounded-full"
+                    className="h-full bg-[#3157A4] rounded-full"
                     style={{ width: `${Math.min(100, Math.max(5, m.val * 100))}%` }}
                   />
                 </div>
@@ -160,13 +160,13 @@ export default function AnomalyDetailPage() {
         </div>
 
         <div className="ic-card p-5 space-y-4">
-          <h2 className="text-sm font-semibold text-[#172033]">Workflow Actions</h2>
-          <div className="space-y-2 text-xs text-[#64748B]">
+          <h2 className="text-sm font-semibold text-[#202938]">Workflow Actions</h2>
+          <div className="space-y-2 text-xs text-[#667085]">
             <div>
               Affected Resource:{' '}
               <Link
                 href={`/resources/${anomaly.resourceId}`}
-                className="font-mono text-[#2563EB] hover:underline"
+                className="font-mono text-[#3157A4] hover:underline"
               >
                 {anomaly.resourceId}
               </Link>
