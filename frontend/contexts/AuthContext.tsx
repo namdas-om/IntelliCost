@@ -22,9 +22,9 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [token, setToken] = useState<string | null>(null);
-  const [isDemoUser, setIsDemoUser] = useState(false);
+  const [user, setUser] = useState<User | null>(MOCK_USER);
+  const [token, setToken] = useState<string | null>('demo-jwt-token-enterprise');
+  const [isDemoUser, setIsDemoUser] = useState(true);
   const [isHydrated, setIsHydrated] = useState(false);
 
   useEffect(() => {
