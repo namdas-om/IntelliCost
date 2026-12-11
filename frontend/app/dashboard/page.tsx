@@ -68,7 +68,7 @@ export default function DashboardPage() {
     async function loadDashboardData() {
       try {
         const [m, trend, services, anoms, recs, apps, sav, provs] = await Promise.all([
-          api.getDashboardMetrics(selectedAccountId),
+          api.getDashboardMetrics(selectedAccountId, days),
           api.getSpendTrend({ accountId: selectedAccountId, days }),
           api.getServiceSpend({ accountId: selectedAccountId, days }),
           api.getAnomalies(),
@@ -152,10 +152,10 @@ export default function DashboardPage() {
         {/* 4 Cost Reduction KPIs */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <MetricCard
-            title="Total Cloud Spend (30D)"
+            title={`Total Cloud Spend (${dateRange})`}
             value={formatCurrency(currentSpend)}
             change={metrics?.spendMonthOverMonthChangePct ?? 14.8}
-            changeLabel="vs prior 30d"
+            changeLabel={`vs prior ${days}d`}
             isPositiveGood={false}
             icon={DollarSign}
           />
@@ -291,13 +291,13 @@ export default function DashboardPage() {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <MetricCard
-          title="Total Cloud Spend"
+          title={`Total Cloud Spend (${dateRange})`}
           value={formatCurrency(currentSpend)}
           change={metrics?.spendMonthOverMonthChangePct ?? 14.8}
-          changeLabel="vs prior 30d"
+          changeLabel={`vs prior ${days}d`}
           isPositiveGood={false}
           icon={DollarSign}
-          tooltip="Aggregated expenditure over the current 30-day billing window."
+          tooltip={`Aggregated expenditure over the selected ${days}-day billing window.`}
         />
 
         <MetricCard
@@ -321,7 +321,7 @@ export default function DashboardPage() {
         <MetricCard
           title="Active Anomalies"
           value={metrics?.totalAnomaliesCount ?? anomalies.length}
-          subtext={`${metrics?.criticalAnomaliesCount ?? 2} critical · ${accounts.length} AWS accounts`}
+          subtext={`${metrics?.criticalAnomaliesCount ?? 2} critical · ${accounts.length} cloud accounts`}
           icon={AlertTriangle}
           badge={`${metrics?.criticalAnomaliesCount ?? 2} Critical`}
           badgeColor="bg-red-50 text-[#DC2626] border border-red-200"

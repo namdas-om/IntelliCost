@@ -47,7 +47,7 @@ export default function AnalyticsPage() {
         }),
         api.getServiceSpend({ accountId: selectedAccountId, days }),
         api.getRegionSpend({ accountId: selectedAccountId, days }),
-        api.getBudgetComparison(selectedAccountId),
+        api.getBudgetComparison(selectedAccountId, days),
         api.getProviderSpend(days).catch(() => []),
       ]);
       setSpendTrend(trend);
@@ -61,7 +61,7 @@ export default function AnalyticsPage() {
         const perAcc = await Promise.all(
           accounts.map(async (acc) => {
             try {
-              const m = await api.getDashboardMetrics(acc.id);
+              const m = await api.getDashboardMetrics(acc.id, days);
               return { id: acc.id, name: acc.name, provider: acc.provider || 'AWS', spend: m.totalSpendCurrentMonth };
             } catch {
               return { id: acc.id, name: acc.name, provider: acc.provider || 'AWS', spend: 0 };
@@ -182,7 +182,7 @@ export default function AnalyticsPage() {
 
           <div className="p-4 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-[#172033]">Budget vs. Actual (30D)</span>
+              <span className="text-xs font-semibold text-[#172033]">Budget vs. Actual ({dateRange})</span>
               <StatusBadge
                 label={budgetInfo.status || 'ON_TRACK'}
                 tone={
@@ -275,7 +275,7 @@ export default function AnalyticsPage() {
               <tr>
                 <th className="py-3 px-5">Account Name</th>
                 <th className="py-3 px-5">Provider</th>
-                <th className="py-3 px-5 text-right">Current 30D Spend</th>
+                <th className="py-3 px-5 text-right">{dateRange} Spend</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E2E8F0]">

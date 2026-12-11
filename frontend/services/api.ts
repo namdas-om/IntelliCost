@@ -97,6 +97,45 @@ export const MOCK_ACCOUNTS: CloudAccount[] = [
     lastSyncAt: new Date(Date.now() - 1000 * 60 * 120).toISOString(),
     createdAt: '2026-03-10T14:15:00Z',
   },
+  {
+    id: 'acc-azure-1',
+    name: 'Microsoft Azure (Simulated Demo)',
+    provider: 'AZURE',
+    accountId: 'sub-vit-azure-01',
+    roleArn: 'simulated://azure/sub-vit-azure-01',
+    region: 'eastus',
+    status: 'CONNECTED',
+    readOnly: true,
+    remediationAllowed: false,
+    lastSyncAt: new Date(Date.now() - 1000 * 60 * 25).toISOString(),
+    createdAt: '2026-03-15T10:00:00Z',
+  },
+  {
+    id: 'acc-gcp-1',
+    name: 'Google Cloud Platform (Simulated Demo)',
+    provider: 'GCP',
+    accountId: 'vit-gcp-prod-01',
+    roleArn: 'simulated://gcp/vit-gcp-prod-01',
+    region: 'us-central1',
+    status: 'CONNECTED',
+    readOnly: true,
+    remediationAllowed: false,
+    lastSyncAt: new Date(Date.now() - 1000 * 60 * 30).toISOString(),
+    createdAt: '2026-03-15T10:05:00Z',
+  },
+  {
+    id: 'acc-openstack-1',
+    name: 'OpenStack Private Cloud (Simulated Demo)',
+    provider: 'OPENSTACK',
+    accountId: 'os-vit-cluster-01',
+    roleArn: 'simulated://openstack/os-vit-cluster-01',
+    region: 'dc-pune-1',
+    status: 'CONNECTED',
+    readOnly: true,
+    remediationAllowed: false,
+    lastSyncAt: new Date(Date.now() - 1000 * 60 * 40).toISOString(),
+    createdAt: '2026-03-15T10:10:00Z',
+  },
 ];
 
 export const MOCK_DASHBOARD_METRICS: DashboardMetrics = {
@@ -112,34 +151,50 @@ export const MOCK_DASHBOARD_METRICS: DashboardMetrics = {
   remediationSuccessRate: 98.4,
 };
 
-// Generate 30 days of spend with real-looking spikes and ARIMA forecast bounds
-export const generateMockSpendTrend = (): DailySpend[] => {
+const ACCOUNT_SCALE: Record<string, number> = {
+  ALL: 1.0,
+  'acc-1': 0.56,
+  'acc-2': 0.21,
+  'acc-3': 0.12,
+  'acc-azure-1': 0.11,
+  'acc-gcp-1': 0.09,
+  'acc-openstack-1': 0.06,
+};
+
+// Generate deterministic N-day spend with weekday seasonality and anomaly spikes
+export const generateMockSpendTrend = (
+  days: number = 30,
+  accountId: string = 'ALL',
+  granularity: string = 'DAILY'
+): DailySpend[] => {
+  const scale = ACCOUNT_SCALE[accountId] ?? 0.45;
   const result: DailySpend[] = [];
   const now = new Date();
+  const safeDays = Math.max(1, Math.min(days, 365));
 
-  for (let i = 29; i >= 0; i--) {
+  for (let i = safeDays - 1; i >= 0; i--) {
     const d = new Date(now);
     d.setDate(d.getDate() - i);
     const dateStr = d.toISOString().split('T')[0];
-    
-    // Base expenditure ~ $1,100 to $1,300 with weekday seasonality
+
     const dayOfWeek = d.getDay();
     const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
-    const base = isWeekend ? 950 : 1250;
-    const variance = (Math.sin(i * 0.8) * 80) + (Math.random() * 40 - 20);
+    const drift = 1.0 + ((safeDays - i) / Math.max(safeDays, 30)) * 0.08;
+    const base = (isWeekend ? 960 : 1320) * drift * scale;
+    const variance = (Math.sin(i * 0.75) * 85 + Math.cos(i * 0.32) * 45) * scale;
 
     let actual = Math.round((base + variance) * 100) / 100;
     const expected = Math.round(base * 100) / 100;
     let isAnomaly = false;
 
-    // Simulate EC2 cost spike 6 days ago
     if (i === 6) {
-      actual = 2840.5;
+      actual = Math.round(2840.5 * scale * 100) / 100;
       isAnomaly = true;
-    }
-    // Simulate S3 data transfer spike 2 days ago
-    if (i === 2) {
-      actual = 2150.8;
+    } else if (i === 2) {
+      actual = Math.round(2150.8 * scale * 100) / 100;
+      isAnomaly = true;
+    } else if (safeDays >= 60 && i === 41) {
+      actual = Math.round(2480.0 * scale * 100) / 100;
       isAnomaly = true;
     }
 
@@ -151,6 +206,22 @@ export const generateMockSpendTrend = (): DailySpend[] => {
       upperBound: Math.round(expected * 1.18 * 100) / 100,
       isAnomaly,
     });
+  }
+
+  if (granularity.toUpperCase() === 'MONTHLY') {
+    const monthly: Record<string, DailySpend> = {};
+    for (const pt of result) {
+      const ym = pt.date.slice(0, 7);
+      if (!monthly[ym]) {
+        monthly[ym] = { date: ym, actualCost: 0, expectedCost: 0, lowerBound: 0, upperBound: 0, isAnomaly: false };
+      }
+      monthly[ym].actualCost = Math.round((monthly[ym].actualCost + pt.actualCost) * 100) / 100;
+      monthly[ym].expectedCost = Math.round((monthly[ym].expectedCost + pt.expectedCost) * 100) / 100;
+      monthly[ym].lowerBound = Math.round((monthly[ym].lowerBound + pt.lowerBound) * 100) / 100;
+      monthly[ym].upperBound = Math.round((monthly[ym].upperBound + pt.upperBound) * 100) / 100;
+      monthly[ym].isAnomaly = monthly[ym].isAnomaly || pt.isAnomaly;
+    }
+    return Object.values(monthly).sort((a, b) => a.date.localeCompare(b.date));
   }
 
   return result;
@@ -728,10 +799,47 @@ export const api = {
   },
 
   // Dashboard & Metrics
-  getDashboardMetrics: async (accountId?: string): Promise<DashboardMetrics> => {
+  getDashboardMetrics: async (accountId?: string, days: number = 30): Promise<DashboardMetrics> => {
+    const computeFallbackMetrics = (): DashboardMetrics => {
+      const acc = accountId || 'ALL';
+      const curSeries = generateMockSpendTrend(days, acc, 'DAILY');
+      const totalSpend = Math.round(curSeries.reduce((sum, pt) => sum + pt.actualCost, 0) * 100) / 100;
+      const doubleSeries = generateMockSpendTrend(Math.min(days * 2, 365), acc, 'DAILY');
+      const prevSlice = doubleSeries.slice(0, Math.max(1, doubleSeries.length - curSeries.length));
+      const prevSum = prevSlice.reduce((sum, pt) => sum + pt.actualCost, 0);
+      const pctDelta =
+        prevSum > 0
+          ? Math.round(((totalSpend - prevSum) / prevSum) * 1000) / 10
+          : days <= 7
+            ? 19.4
+            : days <= 30
+              ? 14.8
+              : 11.2;
+      const avgDaily = totalSpend / Math.max(curSeries.length, 1);
+      const scale = ACCOUNT_SCALE[acc] ?? 0.45;
+      const anomaliesInSpan = curSeries.filter((p) => p.isAnomaly).length;
+      const totalAnoms = days <= 7 ? Math.max(2, anomaliesInSpan) : days <= 30 ? 5 : 7;
+
+      return {
+        totalSpendCurrentMonth: totalSpend,
+        spendMonthOverMonthChangePct: pctDelta,
+        forecastMonthEndSpend: Math.round(avgDaily * 30 * 1.06 * 100) / 100,
+        potentialMonthlySavings: Math.round(6240.0 * scale * 100) / 100,
+        verifiedSavingsToDate: Math.round(18450.0 * scale * 100) / 100,
+        activeResourcesCount: Math.max(2, Math.round(428 * scale)),
+        totalAnomaliesCount: totalAnoms,
+        criticalAnomaliesCount: days <= 7 ? 1 : 2,
+        pendingApprovalsCount: 3,
+        remediationSuccessRate: 98.4,
+      };
+    };
+
     try {
       const res = await apiClient.get('/costs/metrics/summary', {
-        params: accountId && accountId !== 'ALL' ? { account_id: accountId } : undefined,
+        params: {
+          account_id: accountId && accountId !== 'ALL' ? accountId : undefined,
+          days,
+        },
       });
       const d = res.data;
       return {
@@ -747,17 +855,20 @@ export const api = {
         remediationSuccessRate: d.remediation_success_rate ?? d.remediationSuccessRate ?? MOCK_DASHBOARD_METRICS.remediationSuccessRate,
       };
     } catch {
-      return MOCK_DASHBOARD_METRICS;
+      return computeFallbackMetrics();
     }
   },
 
   getSpendTrend: async (params?: { accountId?: string; days?: number; granularity?: string; service?: string }): Promise<DailySpend[]> => {
+    const days = params?.days || 30;
+    const accountId = params?.accountId || 'ALL';
+    const granularity = params?.granularity || 'DAILY';
     try {
       const res = await apiClient.get('/costs/trends', {
         params: {
-          account_id: params?.accountId && params.accountId !== 'ALL' ? params.accountId : undefined,
-          days: params?.days || 30,
-          granularity: params?.granularity || 'DAILY',
+          account_id: accountId !== 'ALL' ? accountId : undefined,
+          days,
+          granularity,
           service: params?.service && params.service !== 'ALL' ? params.service : undefined,
         },
       });
@@ -771,18 +882,26 @@ export const api = {
           isAnomaly: item.is_anomaly ?? item.isAnomaly ?? false,
         }));
       }
-      return generateMockSpendTrend();
+      return generateMockSpendTrend(days, accountId, granularity);
     } catch {
-      return generateMockSpendTrend();
+      return generateMockSpendTrend(days, accountId, granularity);
     }
   },
 
   getServiceSpend: async (params?: { accountId?: string; days?: number }): Promise<ServiceSpend[]> => {
+    const days = params?.days || 30;
+    const acc = params?.accountId || 'ALL';
+    const scale = (ACCOUNT_SCALE[acc] ?? 0.45) * (days / 30);
+    const scaledServices = () =>
+      MOCK_SERVICE_SPEND.map((s) => ({
+        ...s,
+        cost: Math.round(s.cost * scale * 100) / 100,
+      }));
     try {
       const res = await apiClient.get('/costs/services', {
         params: {
-          account_id: params?.accountId && params.accountId !== 'ALL' ? params.accountId : undefined,
-          days: params?.days || 30,
+          account_id: acc !== 'ALL' ? acc : undefined,
+          days,
         },
       });
       if (Array.isArray(res.data) && res.data.length > 0) {
@@ -794,41 +913,64 @@ export const api = {
           resourceCount: s.resource_count ?? s.resourceCount ?? 0,
         }));
       }
-      return MOCK_SERVICE_SPEND;
+      return scaledServices();
     } catch {
-      return MOCK_SERVICE_SPEND;
+      return scaledServices();
     }
   },
 
   getRegionSpend: async (params?: { accountId?: string; days?: number }): Promise<RegionSpend[]> => {
+    const days = params?.days || 30;
+    const acc = params?.accountId || 'ALL';
+    const scale = (ACCOUNT_SCALE[acc] ?? 0.45) * (days / 30);
+    const scaledRegions = () =>
+      MOCK_REGION_SPEND.map((r) => ({
+        ...r,
+        cost: Math.round(r.cost * scale * 100) / 100,
+      }));
     try {
       const res = await apiClient.get('/costs/regions', {
         params: {
-          account_id: params?.accountId && params.accountId !== 'ALL' ? params.accountId : undefined,
-          days: params?.days || 30,
+          account_id: acc !== 'ALL' ? acc : undefined,
+          days,
         },
       });
       if (Array.isArray(res.data) && res.data.length > 0) {
         return res.data;
       }
-      return MOCK_REGION_SPEND;
+      return scaledRegions();
     } catch {
-      return MOCK_REGION_SPEND;
+      return scaledRegions();
     }
   },
 
-  getBudgetComparison: async (accountId?: string) => {
+  getBudgetComparison: async (accountId?: string, days: number = 30) => {
+    const acc = accountId || 'ALL';
+    const scale = (ACCOUNT_SCALE[acc] ?? 0.45) * (days / 30);
+    const spend = Math.round(38450.2 * scale * 100) / 100;
+    const budget = Math.round(45000 * scale * 100) / 100;
+    const util = budget > 0 ? Math.round((spend / budget) * 1000) / 10 : 85.4;
     try {
       const res = await apiClient.get('/costs/budgets', {
-        params: accountId && accountId !== 'ALL' ? { account_id: accountId } : undefined,
+        params: acc !== 'ALL' ? { account_id: acc } : undefined,
       });
-      return res.data;
+      if (days === 30) return res.data;
+      const ratio = days / 30;
+      const b = Math.round((res.data.monthly_budget_usd || 45000) * ratio * 100) / 100;
+      const s = Math.round((res.data.current_30d_spend_usd || 38450) * ratio * 100) / 100;
+      const u = b > 0 ? Math.round((s / b) * 1000) / 10 : res.data.utilization_percentage;
+      return {
+        ...res.data,
+        monthly_budget_usd: b,
+        current_30d_spend_usd: s,
+        utilization_percentage: u,
+      };
     } catch {
       return {
-        monthly_budget_usd: 45000,
-        current_30d_spend_usd: 38450.2,
-        utilization_percentage: 85.4,
-        status: 'WARNING',
+        monthly_budget_usd: budget,
+        current_30d_spend_usd: spend,
+        utilization_percentage: util,
+        status: util > 100 ? 'OVER_BUDGET' : util >= 85 ? 'WARNING' : 'ON_TRACK',
       };
     }
   },
@@ -1343,15 +1485,16 @@ export const api = {
   },
 
   getProviderSpend: async (days: number = 30) => {
+    const ratio = days / 30;
     try {
       const res = await apiClient.get('/costs/providers', { params: { days } });
       return res.data;
     } catch {
       return [
-        { provider: 'AWS', cost: 45352.26, percentage: 74.4, resource_count: 8 },
-        { provider: 'AZURE', cost: 6402.4, percentage: 10.5, resource_count: 2 },
-        { provider: 'GCP', cost: 5640.39, percentage: 9.3, resource_count: 2 },
-        { provider: 'OPENSTACK', cost: 3571.18, percentage: 5.8, resource_count: 2 },
+        { provider: 'AWS', cost: Math.round(45352.26 * ratio * 100) / 100, percentage: 74.4, resource_count: 8 },
+        { provider: 'AZURE', cost: Math.round(6402.4 * ratio * 100) / 100, percentage: 10.5, resource_count: 2 },
+        { provider: 'GCP', cost: Math.round(5640.39 * ratio * 100) / 100, percentage: 9.3, resource_count: 2 },
+        { provider: 'OPENSTACK', cost: Math.round(3571.18 * ratio * 100) / 100, percentage: 5.8, resource_count: 2 },
       ];
     }
   },

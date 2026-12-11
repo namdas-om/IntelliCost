@@ -86,9 +86,14 @@ def test_accounts_and_resources_and_costs():
     accounts = client.get("/api/v1/accounts").json()
     assert len(accounts) >= 1
 
-    summary = client.get("/api/v1/costs/metrics/summary").json()
+    summary = client.get("/api/v1/costs/metrics/summary?days=30").json()
     assert summary["total_spend_current_month"] > 0
     assert summary["forecast_month_end_spend"] > 0
+
+    summary_7d = client.get("/api/v1/costs/metrics/summary?days=7").json()
+    summary_90d = client.get("/api/v1/costs/metrics/summary?days=90").json()
+    assert summary_7d["total_spend_current_month"] < summary["total_spend_current_month"]
+    assert summary["total_spend_current_month"] < summary_90d["total_spend_current_month"]
 
     trends = client.get("/api/v1/costs/trends?days=30&granularity=DAILY").json()
     assert len(trends) > 0

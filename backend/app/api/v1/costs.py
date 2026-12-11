@@ -59,6 +59,7 @@ def _apply_cost_filters(
 @router.get("/metrics/summary", response_model=DashboardSummarySchema)
 def get_dashboard_summary(
     account_id: Optional[str] = Query(None),
+    days: int = Query(30, ge=1, le=365),
     db: Session = Depends(get_db),
 ):
     max_date_str = db.query(func.max(CostRecord.date)).scalar()
@@ -68,8 +69,8 @@ def get_dashboard_summary(
             anchor = datetime.datetime.strptime(max_date_str[:10], "%Y-%m-%d")
         except ValueError:
             pass
-    cur_start = (anchor - datetime.timedelta(days=30)).strftime("%Y-%m-%d")
-    prev_start = (anchor - datetime.timedelta(days=60)).strftime("%Y-%m-%d")
+    cur_start = (anchor - datetime.timedelta(days=days)).strftime("%Y-%m-%d")
+    prev_start = (anchor - datetime.timedelta(days=days * 2)).strftime("%Y-%m-%d")
 
     cur_q = db.query(func.sum(CostRecord.actual_cost)).filter(CostRecord.date >= cur_start)
     prev_q = db.query(func.sum(CostRecord.actual_cost)).filter(
@@ -96,7 +97,7 @@ def get_dashboard_summary(
             db.query(CostRecord.date, func.sum(CostRecord.actual_cost)),
             db=db,
             account_id=account_id,
-            days=30,
+            days=days,
         )
         .group_by(CostRecord.date)
         .order_by(CostRecord.date.asc())
@@ -119,6 +120,9 @@ def get_dashboard_summary(
 
     res_q = db.query(CloudResource)
     anom_q = db.query(AnomalyRecord)
+    if days < 365:
+        anom_cutoff = utcnow() - datetime.timedelta(days=days)
+        anom_q = anom_q.filter(AnomalyRecord.detected_at >= anom_cutoff)
     if account_id and account_id != "ALL":
         res_q = res_q.filter(CloudResource.account_id == account_id)
         anom_q = anom_q.filter(AnomalyRecord.account_id == account_id)
